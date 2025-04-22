@@ -31,7 +31,7 @@ graph LR;
   <a href="https://github.com/ShryhakAkizuki/Radar_IA/wiki">
     <img src="https://img.shields.io/badge/←%20Ir%20a%20home-EE5310?style=for-the-badge" />
   </a>
-  <a href="">
+  <a href="https://github.com/ShryhakAkizuki/Radar_IA/wiki/Extraccion_Datos">
     <img src="https://img.shields.io/badge/Ir%20a%20extracción%20de%20datos%20→-blue?style=for-the-badge" />
   </a>
 </p>
