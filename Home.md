@@ -31,7 +31,7 @@ Hecho con [contrib.rocks](https://contrib.rocks).
 
 <p align="center">
   <a href="https://github.com/ShryhakAkizuki/Radar_IA/wiki/Estructura">
-    <img src="https://img.shields.io/badge/Ir%20A%20Estructura/Arquitectura→-blue?style=for-the-badge" />
+    <img src="https://img.shields.io/badge/Ir%20A%20Estructura/Arquitectura%20→-blue?style=for-the-badge" />
   </a>
 </p>
 
