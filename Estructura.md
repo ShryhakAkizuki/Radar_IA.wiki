@@ -18,13 +18,10 @@ En caso de que funcione realmente todo, se podria plantear un nuevo esquema, tip
 
 -->
 
-
-## TEST
-
 ```mermaid
-graph TD;
-    A-->B;
-    A-->C;
-    B-->D;
-    C-->D;
+graph LR;
+    A(Extracción de datos) ---> B(Pre-Clasificación);
+    B --> C(Análisis de datos);
+    C --> D(Machine Learning
+    /IA);
 ```
