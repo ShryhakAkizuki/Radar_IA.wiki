@@ -35,7 +35,7 @@ graph LR;
 ">
 
   <!-- Previous Page Button (Left) -->
-  <a href="Home.md" role="button" style="
+  <a href="[Home.md](https://github.com/ShryhakAkizuki/Radar_IA/wiki)" role="button" style="
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -63,7 +63,7 @@ graph LR;
       display: block;
       transition: 300ms;
     ">
-      ← Home
+      ← Ir a Home
     </span>
   </a>
 

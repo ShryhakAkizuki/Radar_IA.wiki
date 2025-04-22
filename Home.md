@@ -29,7 +29,7 @@ Este repositorio tiene como objetivo desarrollar un sistema de clasificación de
 Hecho con [contrib.rocks](https://contrib.rocks).
 
 <div align="right">
-  <a href="Estructura.md" role="button" style="
+  <a href="[Estructura.md](https://github.com/ShryhakAkizuki/Radar_IA/wiki/Estructura)" role="button" style="
     display: inline-flex;
     align-items: center;
     justify-content: center;
