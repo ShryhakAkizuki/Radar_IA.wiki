@@ -6,7 +6,7 @@
 
 Este repositorio tiene como objetivo desarrollar un sistema de clasificación de correos electrónicos que contienen información generada por un radar. Mediante el uso de inteligencia artificial, se busca determinar si la imagen adjunta en cada correo corresponde al objetivo previsto, con el fin de evaluar tanto los parámetros de configuración del sistema radar como la efectividad del entrenamiento de la IA utilizada para la clasificación.
 
-## Lenguajes:
+## Lenguajes
 
 * ![Python](https://img.shields.io/badge/Python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54)
 
