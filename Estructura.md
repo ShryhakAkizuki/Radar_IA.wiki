@@ -25,3 +25,79 @@ graph LR;
     C --> D(Machine Learning
     /IA);
 ```
+
+
+<div style="
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  margin-top: 40px;
+">
+
+  <!-- Previous Page Button (Left) -->
+  <a href="Home.md" role="button" style="
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-image: linear-gradient(144deg,#AF40FF, #5B42F3 50%,#00DDEB);
+    border: none;
+    border-radius: 8px;
+    box-shadow: rgba(151, 65, 252, 0.2) 0 15px 30px -5px;
+    box-sizing: border-box;
+    color: #FFFFFF;
+    font-family: Phantomsans, sans-serif;
+    font-size: 20px;
+    line-height: 1em;
+    min-width: 140px;
+    padding: 3px;
+    text-decoration: none;
+    cursor: pointer;
+    white-space: nowrap;
+  ">
+    <span style="
+      background-color: rgb(5, 6, 45);
+      padding: 16px 24px;
+      border-radius: 6px;
+      width: 100%;
+      height: 100%;
+      display: block;
+      transition: 300ms;
+    ">
+      ← Home
+    </span>
+  </a>
+
+  <!-- Next Page Button (Right) -->
+  <a href=".md" role="button" style="
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-image: linear-gradient(144deg,#AF40FF, #5B42F3 50%,#00DDEB);
+    border: none;
+    border-radius: 8px;
+    box-shadow: rgba(151, 65, 252, 0.2) 0 15px 30px -5px;
+    box-sizing: border-box;
+    color: #FFFFFF;
+    font-family: Phantomsans, sans-serif;
+    font-size: 20px;
+    line-height: 1em;
+    min-width: 140px;
+    padding: 3px;
+    text-decoration: none;
+    cursor: pointer;
+    white-space: nowrap;
+  ">
+    <span style="
+      background-color: rgb(5, 6, 45);
+      padding: 16px 24px;
+      border-radius: 6px;
+      width: 100%;
+      height: 100%;
+      display: block;
+      transition: 300ms;
+    ">
+      ... →
+    </span>
+  </a>
+
+</div>
