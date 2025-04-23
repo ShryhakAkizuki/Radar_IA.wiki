@@ -22,8 +22,7 @@ En caso de que funcione realmente todo, se podria plantear un nuevo esquema, tip
 graph LR;
     A(Extracción de datos) ---> B(Pre-Clasificación);
     B --> C(Análisis de datos);
-    C --> D(Machine Learning
-    /IA);
+    C --> D(Modelo Discriminatorio de IA);
 ```
 
 
