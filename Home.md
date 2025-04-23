@@ -12,6 +12,9 @@ Este repositorio tiene como objetivo desarrollar un sistema de clasificación de
 
 ## Librerías y utilidades
 
+- `google-api-python-client==2.167.0`  
+- `google-auth-httplib2==0.2.0`  
+- `google-auth-oauthlib==1.2.2`  
 
 ## Tabla de contenido
 
