@@ -34,16 +34,13 @@ Con las credenciales válidas, se construye un objeto de servicio para Gmail, el
 
 ```mermaid
 flowchart LR
-    A[<img src='https://cdn.simpleicons.org/python/3776AB' width='25' height='25' /> 
-    Python] --> B([🗒️ Token.pickle])
+    A[Python] --> B([🗒️ Token.pickle])
     
-    B -- Sí --> C[(<img src='https://cdn.simpleicons.org/gmail/EA4335' width='25' height='25' />
-    Gmail API)]
+    B -- Sí --> C[(📧 Gmail API)]
 
     C -- Gmail Service--> A
 
-    B -- No --> D((<img src='https://cdn.simpleicons.org/firefoxbrowser/FF7139' width='25' height='25' />
-    Internet))
+    B -- No --> D((🌐 Internet))
 
     D -- Auth.JSON--> C
     D -- Credenciales --> B
