@@ -32,7 +32,23 @@ La función inicia verificando si existe un archivo `token.pickle` que contenga 
 
 Con las credenciales válidas, se construye un objeto de servicio para Gmail, el cual permite interactuar con la API de correos electrónicos. Este servicio es retornado por la función. A continuación, se muestra el esquema que representa esta función:
 
+```mermaid
+flowchart LR
+    A[<img src='https://cdn.simpleicons.org/python/3776AB' width='25' height='25' /> 
+    Python] --> B([🗒️ Token.pickle])
+    
+    B -- Sí --> C[(<img src='https://cdn.simpleicons.org/gmail/EA4335' width='25' height='25' />
+    Gmail API)]
 
+    C -- Gmail Service--> A
+
+    B -- No --> D((<img src='https://cdn.simpleicons.org/firefoxbrowser/FF7139' width='25' height='25' />
+    Internet))
+
+    D -- Auth.JSON--> C
+    D -- Credenciales --> B
+    
+````
 
 
 
