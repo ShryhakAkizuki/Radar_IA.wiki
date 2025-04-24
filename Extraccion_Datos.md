@@ -1,28 +1,39 @@
 # Extracción de datos
 
-Los datos que requerimos se encuentran alojados dentro de multiples corrreos en una cuenta de Gmail, esto debido a que nuestro sistema de monitoreo remoto envia la informacion a traves del protocolo SMTP. Por ende es importante extraer estos datos alojados en el correo. 
+Los datos que requerimos se encuentran alojados dentro de múltiples correos en una cuenta de Gmail, ya que nuestro sistema de monitoreo remoto envía la información a través del protocolo SMTP. Por lo tanto, es fundamental extraer estos datos del correo.
 
-Originalmente se planteo el uso del protocolo IMAP para realizar la conexion al correo, sin embargo google especifica que a partir de marzo del 2025, las cuentas de google workspace ya no admitiran las aplicaciones menos seguras: https://support.google.com/a/answer/12103?hl=es. Esto implica que se han de generar llaves de autenticacion que no son posibles configurar en este caso especifico debido al manejo de la organizacion. Por ende se busco otra via alternativa para poder extraer los correos de la cuenta de Gmail.
 
-La solucion propuesta consiste en el uso de [Google Cloud](https://console.cloud.google.com/welcome/new), para esto se configuro un nuevo proyecto haciendo uso de la cuenta donde se extraen los correos. Este proyecto hace uso de la API [GMAIL API](https://developers.google.com/workspace/gmail/api/reference/rest?hl=es-419).
+Originalmente se propuso el uso del protocolo IMAP para conectarse al correo. Sin embargo, Google ha anunciado que, a partir de marzo de 2025, las cuentas de Google Workspace ya no admitirán aplicaciones menos seguras:  
+[https://support.google.com/a/answer/12103?hl=es](https://support.google.com/a/answer/12103?hl=es). Esto implica la necesidad de generar claves de autenticación que, en este caso específico, no es posible configurar por restricciones organizativas. Por ello, se buscó una alternativa para extraer los correos de la cuenta de Gmail.
 
-Una vez habilitada la GMAIL API, es importante crear credenciales de autenticacion, especificamente credenciales del tipo OAuth 2.0 (Esto se encuentra en la ventana credenciales dentro de APIs y servicios habilitados), el tipo de cliente OAuth corresponde a una App de escritorio el cual una vez creado nos da un archivo Auth.json que utilizaremos para autenticarnos.
+## Solución Propuesta: Google Cloud + Gmail API
 
-Una vez configurada la API de GMAIL es hora de pasar a la implementacion en python, primero se cargan las librerias que se van a implementar, en este caso son las siguientes:
+La solución consiste en utilizar [Google Cloud](https://console.cloud.google.com/welcome/new). Para ello, se configuró un nuevo proyecto usando la cuenta desde la cual se extraerán los correos. Este proyecto utiliza la [Gmail API](https://developers.google.com/workspace/gmail/api/reference/rest?hl=es-419).
 
-``` python
-import os
-from datetime import datetime, timedelta
 
-import pickle
-from google_auth_oauthlib.flow import InstalledAppFlow
-from googleapiclient.discovery import build
+Una vez habilitada la Gmail API, se deben crear credenciales de autenticación, específicamente del tipo **OAuth 2.0**. Esto se hace desde la sección "Credenciales" dentro del panel de "APIs y servicios habilitados".  
+El tipo de cliente OAuth debe ser una **Aplicación de escritorio**, lo que generará un archivo `auth.json` que se utilizará para autenticarse.
 
-from base64 import urlsafe_b64decode
-from email import message_from_bytes
-```
+## Implementación en Python
 
-De estas librerias se ha de destacar el uso de la libreria OS para guardar y obtener cierta informacion en una ruta especificada, el uso de Datetime para el control de fechas y sus formatos, la libreria Pickle para guardar credenciales de autenticacion, las librerias de google para la autenticacion y archivo de correo, ademas de la libreria base64 para codificar 
+Las librerias que se van a implementar para esta aplicacion son las siguientes
+
+- **`os`**: permite guardar y acceder a información en rutas del sistema.
+- **`datetime`**: para el manejo y formato de fechas.
+- **`pickle`**: se utiliza para almacenar las credenciales de autenticación.
+- **`google_auth_oauthlib` y `googleapiclient`**: necesarias para autenticarse y acceder al contenido de Gmail.
+- **`base64`**: se usa para decodificar los correos.
+- **`email`**: permite crear un objeto de correo desde el cual se puede extraer su contenido.
+
+### Función de autenticación
+Una vez se han cargado las librerías necesarias para la ejecución del código, se definen las funciones, siendo la primera de ellas la función de autenticación y acceso al servicio de correo de Gmail mediante la **GMAIL API**.
+
+La función inicia verificando si existe un archivo `token.pickle` que contenga las credenciales de autenticación. Si el archivo no existe o las credenciales no son válidas, se procede a iniciar el proceso de autenticación mediante un navegador web. Una vez autenticado correctamente, se genera y guarda el archivo `token.pickle` para reutilizarlo en futuras ejecuciones, evitando así repetir el proceso de autenticación. 
+
+Con las credenciales válidas, se construye un objeto de servicio para Gmail, el cual permite interactuar con la API de correos electrónicos. Este servicio es retornado por la función. A continuación, se muestra el esquema que representa esta función:
+
+
+
 
 
 <p align="center">
