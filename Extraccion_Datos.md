@@ -47,7 +47,7 @@ flowchart LR
 Antes de obtener el contenido de los correos, es necesario localizarlos mediante una búsqueda. Esta función tiene como objetivo recuperar una lista de identificadores (IDs) de correos que cumplan con un criterio específico, en este caso, aquellos enviados en una fecha determinada.
 
 La búsqueda se formula usando el formato requerido por la API de Gmail, indicando que se quieren los correos enviados después del día anterior y antes del siguiente día especificado. La sintaxis de la consulta es:
-`(after:YYYY/MM/DD) before(YYYY/MM/DD)`.
+`after:YYYY/MM/DD before:YYYY/MM/DD`.
 
 Una vez definida la consulta, se ejecuta la siguiente instrucción para obtener los resultados desde la API de Gmail:
 
