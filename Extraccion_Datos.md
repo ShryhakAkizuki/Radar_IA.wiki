@@ -34,12 +34,13 @@ Con las credenciales válidas, se construye un objeto de servicio para Gmail, el
 
 ```mermaid
 flowchart LR
-    A[Python] --> B([🗒️ Token.pickle])
+    A[Python] --> B([¿Existe
+      🗒️ Token.pickle?])
     B -- Sí --> C[(📧 Gmail API)]
     C -- Gmail Service--> A
-    B -- No --> D((🌐 Internet))
+    B -- No --> D((🌐 Abrir navegador para autenticación))
     D -- Auth.JSON--> C
-    D -- Credenciales --> B
+    D -- Guarda credenciales --> B
 ```
 
 ### **Función para Obtener la Lista de IDs de Correos - Filtrado de Búsqueda**
@@ -52,7 +53,10 @@ La búsqueda se formula usando el formato requerido por la API de Gmail, indican
 Una vez definida la consulta, se ejecuta la siguiente instrucción para obtener los resultados desde la API de Gmail:
 
 ``` python
-mail.users().messages().list(userId='me', q=search_query).execute()
+mail.users().messages().list(
+  userId='me', 
+  q=search_query
+).execute()
 ```
 
 Esta llamada retorna un diccionario con los siguientes parámetros:
@@ -62,35 +66,126 @@ Esta llamada retorna un diccionario con los siguientes parámetros:
 * `nextPageToken`: Token para acceder a la siguiente página de resultados, si los hubiera.
 * `resultSizeEstimate`: Estimación del número total de mensajes encontrados.
 
-Inicialmente, se almacenan los primeros 100 resultados del campo `messages`.. Luego, mediante un ciclo while, se verifica si existe una clave `nextPageToken`, lo cual indica que hay más resultados. En cada iteración, se realiza una nueva llamada a la API incluyendo dicho token:
+Inicialmente, se almacenan los primeros 100 resultados del campo `messages`. Luego, mediante un ciclo while, se verifica si existe una clave `nextPageToken`, lo cual indica que hay más resultados. En cada iteración, se realiza una nueva llamada a la API incluyendo dicho token:
 
 ``` python
-mail.users().messages().list(userId='me', q=search_query, pageToken=page_token).execute()
+mail.users().messages().list(
+  userId='me', 
+  q=search_query, 
+  pageToken=page_token
+).execute()
 ```
 
-Se utiliza el método `extend()` para añadir los nuevos IDs a la lista principal de mensajes. Al finalizar el ciclo, se obtiene una lista completa con los IDs de todos los mensajes que coinciden con el filtro de búsqueda.
+Para almacenar los correos de cada iteración se utiliza el método `extend()` para añadir los nuevos IDs a la lista principal de mensajes. Al finalizar el ciclo, se obtiene una lista completa con los IDs de todos los mensajes que coinciden con el filtro de búsqueda.
 
 A continuación, se muestra el diagrama que representa esta función:
 
 ```mermaid
 flowchart LR
-    A[Construcción del search_query<br>con la fecha proporcionada]
-    A --> B[(📧 Gmail API)]
-    B --> C[Guardar mensajes en la lista]
-    C --> D{¿Existe nextPageToken?}
-    D -- No --> E[Retornar lista de mensajes]
-    D -- Sí --> F[Siguiente pagina de mensajes]
-    F --> G[Añadir mensajes a la lista]
-    G --> D
+    A[Construcción de search_query after:YYYY/MM/DD before:YYYY/MM/DD] --> B[(📧 Gmail API)]
+    B --> C[Obtener primeros mensajes y nextPageToken ]
+    C --> D[🗃️ Agregar mensajes a la lista]
+    D --> E{¿nextPageToken existe?}
+    E -- No --> F[✅ Retornar lista final de IDs]
+    E -- Sí --> G[Siguiente pagina de mensajes]
+    G --> H[Obtener mensajes adicionales]
+    H --> D
 ```
 
-### **Función para el contenido de los correos**
+### **Función para obtener el contenido de los correos**
 
+Una vez que se dispone de los IDs de los correos electrónicos, es posible acceder a su contenido detallado. El objetivo de esta función es extraer la información clave de cada mensaje: el asunto, el cuerpo en formato HTML, y las imágenes adjuntas en formato JPEG.
 
+Para esto se realiza una solicitud a la API de Gmail utilizando el método `get()` de `users().messages()`, el cual permite obtener el contenido completo del mensaje especificado por su ID. A diferencia del método `list()` (que se usa para recuperar listas de IDs), `get()` permite acceder a todo el contenido del correo. Específicamente, se solicita la información en el formato `full`, ya que este permite acceder al mensaje decodificado sin requerir procesamiento adicional.
 
+``` python
+msg=mail.users().messages().get(    
+  userId='me', 
+  id=msg_id['id'], 
+  format='full'
+).execute() 
+```
+El resultado es un diccionario que contiene todo el contenido del mensaje. La parte relevante se encuentra en la clave `payload`, donde se incluyen los encabezados, el cuerpo y los adjuntos del correo. Dentro del `payload`, se destacan las siguientes claves:
 
+* `headers`: Lista con los encabezados del mensaje, donde se encuentran campos como el asunto, remitente y fecha.
+* `body`: Contiene el cuerpo de la parte del mensaje.
+* `parts`: Si el correo tiene múltiples partes (por ejemplo, texto y HTML), esta sección contiene cada una de esas partes.
+* `partsId`: Identificador de cada parte del mensaje, si corresponde.
+* `mimeType`: Tipo MIME del contenido, que indica el formato del mensaje (texto, HTML, etc.).
+* `filename`: Nombre del archivo adjunto, si existe.
 
+#### Asunto del correo
+El asunto se encuentra dentro de la lista headers. Para localizarlo, se recorre esta lista buscando la entrada cuyo campo name sea igual a 'Subject' (sin distinguir mayúsculas de minúsculas). Una vez encontrado, se extrae su valor:
 
+``` python
+for header in msg['payload']['headers']:
+    if header['name'].lower() == 'subject':
+        subject = header['value']
+        break
+```
+
+#### Estructura del correo
+
+Los correos electrónicos pueden tener diferentes estructuras internas según su contenido. Esta estructura se define mediante el estándar MIME (Multipurpose Internet Mail Extensions), que permite combinar varios tipos de contenido en un solo mensaje: texto, HTML, imágenes, documentos, etc. A través de las siguientes etiquetas:
+
+- `text/plain`: Texto sin formato.
+- `text/html`: Texto en formato HTML.
+- `multipart/alternative`: Contiene diferentes versiones del mismo contenido (por ejemplo, texto y HTML).
+- `image/jpeg`: Imagen en formato JPEG.
+
+Para procesar correctamente el mensaje, es necesario interpretar cómo se organiza la información dentro de la clave `payload`. Los dos escenarios más comunes son:
+
+1. **Correo con múltiples partes (`parts`):** 
+    Este tipo de estructura aparece cuando el mensaje contiene varios elementos, como texto en distintos formatos (HTML, texto plano) y archivos adjuntos (por ejemplo, imágenes JPEG).
+
+    La clave `parts` dentro del `payload` es una lista que contiene cada sección del mensaje, además se ha de tener en cuenta que la parte del tipo `multipart/alternative` contiene a su vez subpartes (Este tipo de parte aparece cuando el cuerpo del mensaje es del tipo HTML y es un correo con múltiples partes), por lo cual la estructura jerárquica a recorrer de las partes del mensaje para esta aplicación específica es el siguiente:
+
+    ``` powershell
+    (payload)
+    └── parts:
+          ├── mimeType: multipart/alternative
+          |       └── parts:
+          |             ├── mimeType: text/plain  (opcional)
+          |             └── mimeType: text/html 
+          ├── mimeType: image/jpeg
+          ├── mimeType: image/jpeg 
+          |         .
+          |         .
+          |         .  
+          └── mimeType: image/jpeg
+    ```
+2. **Correo con una sola parte (sin `parts`):** 
+Cuando el mensaje no contiene adjuntos, toda la información está directamente en el payload. En este caso no existe una lista de parts, y el contenido se encuentra de forma directa como se observa en la siguiente estructura.
+
+    ``` powershell
+    (payload)
+    └── mimeType: text/html
+    ```
+
+#### Cuerpo del correo - (text/html)
+
+Cuando se detecta una parte del mensaje con `mimeType = 'text/html'`, se accede al contenido codificado en base64 ubicado en las llaves `['body']['data']`. Este se decodifica utilizando la función urlsafe_b64decode como se observa a continuación:
+
+``` python
+if subpart['mimeType'] == 'text/html':      
+  body = subpart['body'].get('data',"")   
+  if body: 
+    body = urlsafe_b64decode(body).decode('utf-8', errors='ignore') 
+```
+
+#### Adjuntos/Imagenes del correo - (image/jpeg)
+Cuando una parte del mensaje es de tipo `'image/jpeg'`, se trata de un archivo adjunto. Su nombre se extrae a traves del valor almacenado en la llave `['filename']` de la parte. Para obtener el archivo adjunto, primero se ha de obtener el identificador de archivo adjunto (`attachmentId`) a través de la clave `['body']['attachmentId']`. Luego para descargar el contenido adjunto (la imagen), se realiza otra llamada a la API de Gmail especificando el ID del archivo adjunto en el mensaje como se observa en el siguiente codigo:
+
+``` python
+attachment = mail.users().messages().attachments().get(
+  userId='me', 
+  messageId=msg_id['id'], 
+  id=attachment_id
+).execute()
+```
+El resultado contiene el archivo codificado en base64. El cual se decodifica de forma similar al cuerpo HTML y se almacena en una lista.
+
+ Con esto los archivos adjuntos se retornan en dos listas, una con los nombres de los archivos y otra con el contenido de los mismos.
 
 
 <p align="center">
