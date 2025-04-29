@@ -23,7 +23,6 @@ Las librerias que se van a implementar para esta aplicacion son las siguientes
 - **`pickle`**: se utiliza para almacenar las credenciales de autenticación.
 - **`google_auth_oauthlib` y `googleapiclient`**: necesarias para autenticarse y acceder al contenido de Gmail.
 - **`base64`**: se usa para decodificar los correos.
-- **`email`**: permite crear un objeto de correo desde el cual se puede extraer su contenido.
 
 ### **Función de autenticación**
 Una vez se han cargado las librerías necesarias para la ejecución del código, se definen las funciones, siendo la primera de ellas la función de autenticación y acceso al servicio de correo de Gmail mediante la **GMAIL API**.
