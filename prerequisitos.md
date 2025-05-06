@@ -38,7 +38,7 @@ pip install -r requerimientos.txt
   <a href="https://github.com/ShryhakAkizuki/Radar_IA/wiki/Estructura">
     <img src="https://img.shields.io/badge/←%20Ir%20a%20Estructura/Arquitectura-EE5310?style=for-the-badge" />
   </a>
-  <a href="https://github.com/ShryhakAkizuki/Radar_IA/wiki/Extraccion_Datos">
-    <img src="https://img.shields.io/badge/Ir%20a%20extracción%20de%20datos%20→-blue?style=for-the-badge" />
+  <a href="https://github.com/ShryhakAkizuki/Radar_IA/wiki/Descargar_Correos">
+    <img src="https://img.shields.io/badge/Ir%20a%20Descargar%20los%20Correos%20→-blue?style=for-the-badge" />
   </a>
 </p>

@@ -1,4 +1,4 @@
-# Extracción de datos
+# Extracción de datos - Descargar Correos
 
 Los datos que requerimos se encuentran alojados dentro de múltiples correos en una cuenta de Gmail, ya que nuestro sistema de monitoreo remoto envía la información a través del protocolo SMTP. Por lo tanto, es fundamental extraer estos datos del correo.
 
