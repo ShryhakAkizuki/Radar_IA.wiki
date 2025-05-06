@@ -249,7 +249,7 @@ La estructura final en el sistema de archivos luce así:
 
 ### **Estructura principal del codigo**
 
-Una vez definidas las funciones necesarias para la autenticación, extracción y guardado de correos, se implementa la estructura principal del código bajo el bloque if __name__ == "__main__", que permite ejecutar el script directamente desde la terminal. El diagrama que ilustra esta estructura es el siguiente:
+Una vez definidas las funciones necesarias para la autenticación, extracción y guardado de correos, se implementa la estructura principal del código bajo el bloque if \_\_name\_\_ == "\_\_main\_\_", que permite ejecutar el script directamente desde la terminal. El diagrama que ilustra esta estructura es el siguiente:
 
 ![Estructura - Extraer correos](./Images/Extraer_Correos.png)
 
