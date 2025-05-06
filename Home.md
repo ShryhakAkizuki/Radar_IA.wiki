@@ -37,13 +37,3 @@ Hecho con [contrib.rocks](https://contrib.rocks).
     <img src="https://img.shields.io/badge/Ir%20A%20Estructura/Arquitectura%20→-blue?style=for-the-badge" />
   </a>
 </p>
-
-
-<!-- 
-Wiki sidebar https://github.com/adriantanasa/github-wiki-sidebar/wiki
-
-Tabla de contenido:
-- Extraccion de correos (Extraer informacion) (Tabla CSV)
-- Pre clasificacion de correos (Herramientas para clasificar semi-automaticamente los datos) (Tabla CSV 2)
-- IA
--->

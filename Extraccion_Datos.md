@@ -46,7 +46,7 @@ flowchart LR
 
 Antes de obtener el contenido de los correos, es necesario localizarlos mediante una búsqueda. Esta función tiene como objetivo recuperar una lista de identificadores (IDs) de correos que cumplan con un criterio específico, en este caso, aquellos enviados en una fecha determinada.
 
-La búsqueda se formula usando el formato requerido por la API de Gmail, indicando que se quieren los correos enviados después del día anterior y antes del siguiente día especificado. La sintaxis de la consulta es:
+La búsqueda se formula usando el formato requerido por la API de Gmail, indicando que se quieren los correos enviados después del día objetivo y antes del siguiente día especificado. La sintaxis de la consulta es:
 `after:YYYY/MM/DD before:YYYY/MM/DD`.
 
 Una vez definida la consulta, se ejecuta la siguiente instrucción para obtener los resultados desde la API de Gmail:
@@ -156,10 +156,10 @@ Para procesar correctamente el mensaje, es necesario interpretar cómo se organi
 2. **Correo con una sola parte (sin `parts`):** 
 Cuando el mensaje no contiene adjuntos, toda la información está directamente en el payload. En este caso no existe una lista de parts, y el contenido se encuentra de forma directa como se observa en la siguiente estructura.
 
-    ``` powershell
-    (payload)
-    └── mimeType: text/html
-    ```
+``` powershell
+(payload)
+└── mimeType: text/html
+```
 
 #### Cuerpo del correo - (text/html)
 
@@ -185,6 +185,73 @@ attachment = mail.users().messages().attachments().get(
 El resultado contiene el archivo codificado en base64. El cual se decodifica de forma similar al cuerpo HTML y se almacena en una lista.
 
  Con esto los archivos adjuntos se retornan en dos listas, una con los nombres de los archivos y otra con el contenido de los mismos.
+
+### **Función para guardar el contenido de los correos**
+
+Consultar constantemente la API de Gmail puede ser lento en términos de tiempo. Para optimizar este proceso, se implementó una función que guarda localmente el contenido de los correos que deben procesarse.
+
+ La función toma los datos extraídos de cada correo (asunto, cuerpo, adjuntos y fecha) y los guarda en una estructura de carpetas organizada por fecha (año/mes/día) y por asunto del correo. Dentro de cada carpeta correspondiente al asunto, se guarda el cuerpo del correo en formato HTML bajo el nombre `body.html`, y los adjuntos de tipo imagen se guardan en una subcarpeta llamada `images`.
+
+Sin embargo, dado que el sistema SMTP utilizado puede enviar múltiples correos relacionados con un mismo evento o detección (lo que genera mensajes con el mismo asunto), se implementó un sistema de numeración incremental para evitar la sobreescritura de archivos. Así, cada correo adicional con el mismo asunto se guarda como `body_#.html` (donde # es el número incremental) y sus imágenes se almacenan en subcarpetas llamadas `images_#`. Esto garantiza que cada correo, aunque tenga el mismo asunto, mantenga sus propios archivos separados.
+
+Las imágenes se nombran siguiendo el formato `fecha_filename.jpg`, donde fecha corresponde a la fecha de recepción del correo y filename es el nombre original del archivo adjunto.
+
+La estructura final en el sistema de archivos luce así:
+
+``` powershell
+├── Año_1
+|     ├── mes_1:
+|     |     ├── dia_1: 
+|     |     |     ├── Asunto_#1:
+|     |     |     |     ├── body_1.html
+|     |     |     |     ├── body_2.html
+|     |     |     |     |       :
+|     |     |     |     |       :
+|     |     |     |     ├── body_n.html
+|     |     |     |     ├── images_1:
+|     |     |     |     |       ├── fecha_filename.jpg
+|     |     |     |     |       :
+|     |     |     |     |       :
+|     |     |     |     |       └── fecha_filename.jpg
+|     |     |     |     ├── images_2:
+|     |     |     |     |       ├── fecha_filename.jpg
+|     |     |     |     |       :
+|     |     |     |     |       :
+|     |     |     |     |       └── fecha_filename.jpg
+|     |     |     |     |       :
+|     |     |     |     |       :
+|     |     |     |     └── images_n:
+|     |     |     |             ├── fecha_filename.jpg
+|     |     |     |             :
+|     |     |     |             :
+|     |     |     |             └── fecha_filename.jpg
+|     |     |     :
+|     |     |     :
+|     |     |     └── Asunto_#n:
+|     |     |           :
+|     |     |           : 
+|     |     :
+|     |     :
+|     |     └── dia_n:
+|     |           :
+|     |           :
+|     :
+|     :
+|     └── mes_n:
+|           :
+|           :
+:
+:
+└── Año_n:
+      :
+      :
+```
+
+### **Estructura principal del codigo**
+
+Una vez definidas las funciones necesarias para la autenticación, extracción y guardado de correos, se implementa la estructura principal del código bajo el bloque if __name__ == "__main__", que permite ejecutar el script directamente desde la terminal. El diagrama que ilustra esta estructura es el siguiente:
+
+![Estructura - Extraer correos](./Images/Extraer_Correos.png)
 
 
 <p align="center">
