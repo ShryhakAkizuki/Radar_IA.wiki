@@ -11,3 +11,9 @@ Se plantea el uso de YOLO para un analisis rápido de las imagenes, poder identi
 - Lancha rápida
 - Bote militar / oficial
 - Embarcación desconocida
+
+
+![RefEmb - EmbDes](./Images/EmbarcacionDesconocida.png)
+![RefEmb - CanMotPeq](./Images/CanoaMotorPequeno.png)
+![RefEmb - BotTur01](./Images/BoteTuristico01.png)
+![RefEmb - BotTur02](./Images/BoteTuristico02.png)
