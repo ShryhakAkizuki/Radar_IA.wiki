@@ -15,6 +15,7 @@ Este repositorio tiene como objetivo desarrollar un sistema de clasificación de
 - `google-api-python-client==2.167.0`  
 - `google-auth-httplib2==0.2.0`  
 - `google-auth-oauthlib==1.2.2`  
+- `beautifulsoup4==4.13.4`
 
 ## Tabla de contenido
 

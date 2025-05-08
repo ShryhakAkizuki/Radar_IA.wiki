@@ -22,9 +22,13 @@ Radar_IA\scripts\activate.bat
 
 A continuación, se listan las librerías requeridas para el proyecto (se deben especificar aquí con sus versiones exactas):
 
-- `google-api-python-client==2.167.0`  
-- `google-auth-httplib2==0.2.0`  
-- `google-auth-oauthlib==1.2.2`  
+- **GMAIL API**
+  - `google-api-python-client==2.167.0`  
+  - `google-auth-httplib2==0.2.0`  
+  - `google-auth-oauthlib==1.2.2`  
+- **Analisis de Archivos HTML**
+  - `beautifulsoup4==4.13.4`
+
 
 Para facilitar su instalación, se ha incluido un archivo llamado `requerimientos.txt`, el cual contiene todas las dependencias necesarias. Puedes instalar todas las librerías ejecutando el siguiente comando:
 
