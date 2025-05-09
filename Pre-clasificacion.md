@@ -12,6 +12,22 @@ Cada línea de este documento de texto representa un objeto identificado en la i
 
 Todos los valores relacionados con la posición y el tamaño están normalizados respecto a las dimenciones de la imagen (es decir, son proporciones que se encuentran entre 0 y 1)
 
+### Significado de cada campo:
+
+- `class_id`: Número entero que representa la clase del objeto (según el orden en el archivo classes.txt).
+
+- `x_center`: Coordenada horizontal del centro de la caja delimitadora (bounding box), normalizada.
+
+- `y_center`: Coordenada vertical del centro de la caja, normalizada.
+
+- `width`: Ancho de la caja, normalizado respecto al ancho total de la imagen.
+
+- `height`: Alto de la caja, normalizado respecto al alto total de la imagen.
+
+La lista de clases (`class_id`) se define por separado, generalmente en un archivo llamado labels.txt, en el cual cada línea corresponde al nombre de una clase y su posición indica el número de clase (0 para la primera, 1 para la segunda, etc.).
+
+
+
 # Tipos de embarcaciones
 
 - Canoa sin motor
