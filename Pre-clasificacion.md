@@ -1,10 +1,10 @@
 # Identificación de áreas de interés
 
-Se plantea el uso de YOLO para un analisis rápido de las imagenes, poder identificar rapidamente si se encuentra alguna embarcación de interés y donde se encuentra, debido a que este no se encuentra diseñado para llevar a cabo un análisis fino o una segmentación precisa de la embarcación detectada.
+Se propone el uso del algoritmo YOLO para realizar un análisis rápido de las imágenes, con el fin de identificar de manera eficiente la presencia de embarcaciones de interés y su ubicación dentro de la imagen. Cabe destacar que YOLO no está diseñado para llevar a cabo un análisis detallado ni para realizar una segmentación precisa de los objetos detectados, por lo que su uso se limita a una detección preliminar.
 
-Para el entenamiento de modelos de detección de objetos con el algoritmo YOLO, cada imagen utilizada debe estar acompañada por un documento .txt que posea el mismo nombre de la imagen, este documento posee una serie de etiquetas que describen la localización y la clase de cada objeto que se encuentre presente en dicha imagen.
+Para el entrenamiento de modelos de detección de objetos utilizando YOLO, cada imagen empleada debe estar acompañada por un archivo de texto (.txt) con el mismo nombre. Este archivo contiene una serie de etiquetas que describen la clase y la localización de cada objeto presente en la imagen.
 
-Cada línea de este documento de texto representa un objeto identificado en la imagen, ademas de que contiene cinco valores numéricos separados por espacios:
+Cada línea del archivo de texto representa un objeto identificado y está compuesta por cinco valores numéricos separados por espacios, los cuales son:
 
 ``` powershell
 <class_id> <x_center> <y_center> <width> <height>
@@ -25,8 +25,6 @@ Todos los valores relacionados con la posición y el tamaño están normalizados
 - `height`: Alto de la caja, normalizado respecto al alto total de la imagen.
 
 La lista de clases (`class_id`) se define por separado, generalmente en un archivo llamado labels.txt, en el cual cada línea corresponde al nombre de una clase y su posición indica el número de clase (0 para la primera, 1 para la segunda, etc.).
-
-
 
 # Tipos de embarcaciones
 
