@@ -258,7 +258,7 @@ Una vez definidas las funciones necesarias para la autenticación, extracción y
   <a href="https://github.com/ShryhakAkizuki/Radar_IA/wiki/prerequisitos">
     <img src="https://img.shields.io/badge/←%20Ir%20a%20pre--requisitos-EE5310?style=for-the-badge" />
   </a>
-  <a href="">
-    <img src="https://img.shields.io/badge/Siguiente%20página%20→-blue?style=for-the-badge" />
+  <a href="https://github.com/ShryhakAkizuki/Radar_IA/wiki/Tabla_Detecciones_CSV">
+    <img src="https://img.shields.io/badge/Ir%20a%20Tabla%20de%20detecciones%20--%20CSV%20→-blue?style=for-the-badge" />
   </a>
 </p>
