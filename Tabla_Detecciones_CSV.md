@@ -71,52 +71,6 @@ Si la ruta no coincide (lo cual podría deberse a un reajuste del `SubID` realiz
 #### Generación del archivo `.csv`
 Una vez finalizado el análisis y almacenamiento de todas las detecciones en la base de datos temporal, se prepara el archivo `.csv` que consolidará toda la información. Para ello, primero se determina el encabezado utilizando las claves del primer diccionario de la base. Luego se crea el archivo `.csv`, al cual se le escribe el encabezado, seguido de todas las filas correspondientes a las detecciones almacenadas. El resultado es una tabla con entradas únicas, cada una identificada por un par `TrackID-SubID`
 
-``` mermaid
-flowchart LR
-    C[Recorrer carpetas con os.walk] --> D{¿Es un archivo HTML?}
-    D -- Sí --> E[Extraer detecciones con Get_Body_content]
-    E --> F[Iterar sobre detecciones]
-    F --> G{¿Track_ID existe en la base?}
-    G -- No --> H[Crear entrada para Track_ID]
-    G --> I{¿Sub_ID ya existe?}
-    I -- Sí --> J[Incrementar Sub_ID hasta que sea único]
-    I --> K[Agregar detección a la base]
-    H --> K
-    J --> K
-
-    D -- No --> L{¿Es una imagen JPEG?}
-    L -- Sí --> M[Extraer Track_ID y Sub_ID desde nombre y ruta]
-    M --> N[Buscar detección en la base]
-    N --> O{¿Existe y ruta coincide?}
-    O -- Sí --> P[Incrementar contador de imágenes]
-    O -- No --> Q[Buscar Sub_ID correcto por ruta]
-    Q --> R[Incrementar contador en detección correspondiente]
-
-    K --> S[Seguir recorriendo archivos]
-    R --> S
-    P --> S
-
-    S --> T[Fin del recorrido]
-    T --> U[Obtener encabezado desde primera detección]
-    U --> V[Generar archivo Registros.csv]
-    V --> W[Mostrar mensaje de éxito]
-    W --> X[Fin del script]
-```
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 <p align="center">
   <a href="https://github.com/ShryhakAkizuki/Radar_IA/wiki/Descargar_Correos">
