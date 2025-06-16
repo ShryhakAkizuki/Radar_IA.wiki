@@ -14,6 +14,30 @@ La solución consiste en utilizar [Google Cloud](https://console.cloud.google.co
 Una vez habilitada la Gmail API, se deben crear credenciales de autenticación, específicamente del tipo **OAuth 2.0**. Esto se hace desde la sección "Credenciales" dentro del panel de "APIs y servicios habilitados".  
 El tipo de cliente OAuth debe ser una **Aplicación de escritorio**, lo que generará un archivo `auth.json` que se utilizará para autenticarse.
 
+## ¿Dónde descargar el archivo `auth.json`?
+
+Para obtener el archivo credentials.json necesario para autenticarse con la Gmail API, dirígete a la siguiente dirección oficial de Google Cloud Console:
+
+🔗 https://console.cloud.google.com/apis/credentials
+
+Allí debes:
+
+1. Seleccionar o crear tu proyecto.
+
+2. Hacer clic en “Crear credenciales” → “ID de cliente de OAuth”.
+
+3. Elegir el tipo de aplicación: Aplicación de escritorio.
+
+4. Descargar el archivo .json generado al finalizar.
+
+![Descargar archivo autentificacion](./Images/ObtenerCredenciales.png)
+
+Guarda este archivo en la misma carpeta donde tienes almacenado el repositorio, y renómbralo como `AuthCredentials.json` si deseas mantener coherencia con el código.
+
+
+
+
+
 ## Implementación en Python
 
 Las librerias que se van a implementar para esta aplicacion son las siguientes
