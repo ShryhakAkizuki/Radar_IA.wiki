@@ -34,7 +34,7 @@ Allí debes:
 
 Guarda este archivo en la misma carpeta donde tienes almacenado el repositorio, y renómbralo como `AuthCredentials.json` si deseas mantener coherencia con el código.
 
-
+![Descargar archivo autentificacion](./Images/OrdenArchivos.png)
 
 
 
