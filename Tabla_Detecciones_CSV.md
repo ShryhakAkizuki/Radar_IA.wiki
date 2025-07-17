@@ -73,18 +73,33 @@ Una vez finalizado el análisis y almacenamiento de todas las detecciones en la 
 
 #### Modificaciones en el archivo CSV
 
-Primero necesitaba recuperar el numero de la carpeta images_x en la carpeta donde ocurria la detección, esto debido a que el contador auxiliar daba dificultades en caso de que se quisiese recuperar informacion del Trak_ID en especial con la informacion otorgada en las subcarpetas de labels_x numero que coincidia con el numero de la carpeta de imagenes.
+Primero necesitaba recuperar el número de la carpeta images_x en el directorio donde ocurría la detección. Esto se debía a que el contador auxiliar presentaba dificultades en caso de que se quisiera recuperar información del Track_ID, especialmente cuando se trataba de los datos contenidos en las subcarpetas labels_x, cuyo número coincidía con el de la carpeta de imágenes.
+
+Después de recuperar la información de esta columna, para cada uno de los Track_ID se revisaba la carpeta Path que lo contenía. Luego, se verificaba la existencia de una subcarpeta labels_x y, dentro de ella, si existía un archivo de etiqueta (label) asociado al Track_ID correspondiente. En caso de existir, se actualizaba la tabla para indicar que dicho Track_ID cuenta con confirmación visual.
 
 ```mermaid
 flowchart TD
-    A[Inicio: DataFrame cargado] --> B[Grupo por columnas 'Path' y 'Track_ID']
-    B --> C[¿Hay más de una fila en el grupo?]
-    C -- Sí --> D[Asignar contador secuencial (0,1,2,...) a cada fila del grupo]
-    C -- No --> E[Asignar valor 0 (única fila en el grupo)]
-    D & E --> F[Resultado: columna 'New_Sub_ID' con conteo reiniciado por grupo]
-    F --> G[Continuar con procesamiento o guardar archivo]
-```
+    A[Inicio del script] --> B[Cargar archivo CSV con los registros]
+    B --> C[Crear columna 'labels' con valor inicial 0]
+    C --> D[Iterar sobre cada fila del DataFrame]
 
+    D --> E[Obtener 'Path', 'New_Sub_ID' y 'Track_ID']
+    E --> F[Construir ruta a carpeta labels_New_Sub_ID]
+    F --> G{¿Existe la carpeta labels_x?}
+
+    G -- No --> H[Pasar a la siguiente fila]
+    G -- Sí --> I[Buscar archivos .txt que contengan el Track_ID]
+
+    I --> J{¿Se encontró algún archivo?}
+    J -- No --> H
+    J -- Sí --> K[Actualizar columna 'labels' a 1 en esa fila]
+
+    K --> H
+    H --> L{¿Hay más filas?}
+    L -- Sí --> D
+    L -- No --> M[Guardar nuevo archivo CSV]
+    M --> N[Fin del script]
+```
 
 
 
