@@ -43,3 +43,4 @@ La lista de clases (`class_id`) se define por separado, generalmente en un archi
 ![RefEmb - BotTur02](./Images/BoteTuristico02.png)
 
 
+Para avanzar en el proceso de entrenamiento de una inteligencia artificial, es necesario contar con un conjunto de imágenes que sirvan como base para dicho entrenamiento. Actualmente, disponemos de un código que, a partir de una clasificación preliminar, permite obtener información a partir de algunas detecciones. Pero no es suficiente, necesitamos un dataset mas grande.

@@ -71,6 +71,23 @@ Si la ruta no coincide (lo cual podría deberse a un reajuste del `SubID` realiz
 #### Generación del archivo `.csv`
 Una vez finalizado el análisis y almacenamiento de todas las detecciones en la base de datos temporal, se prepara el archivo `.csv` que consolidará toda la información. Para ello, primero se determina el encabezado utilizando las claves del primer diccionario de la base. Luego se crea el archivo `.csv`, al cual se le escribe el encabezado, seguido de todas las filas correspondientes a las detecciones almacenadas. El resultado es una tabla con entradas únicas, cada una identificada por un par `TrackID-SubID`
 
+#### Modificaciones en el archivo CSV
+
+Primero necesitaba recuperar el numero de la carpeta images_x en la carpeta donde ocurria la detección, esto debido a que el contador auxiliar daba dificultades en caso de que se quisiese recuperar informacion del Trak_ID en especial con la informacion otorgada en las subcarpetas de labels_x numero que coincidia con el numero de la carpeta de imagenes.
+
+```mermaid
+flowchart TD
+    A[Inicio: DataFrame cargado] --> B[Grupo por columnas 'Path' y 'Track_ID']
+    B --> C{¿Hay más de una fila en el grupo?}
+    C -- Sí --> D[Asignar contador secuencial (0,1,2,...) a cada fila del grupo]
+    C -- No --> E[Asignar valor 0 (única fila en el grupo)]
+    D & E --> F[Resultado: columna 'New_Sub_ID' con conteo reiniciado por grupo]
+    F --> G[Continuar con procesamiento o guardar archivo]
+```
+
+
+
+
 
 <p align="center">
   <a href="https://github.com/ShryhakAkizuki/Radar_IA/wiki/Descargar_Correos">
