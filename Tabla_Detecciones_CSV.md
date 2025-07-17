@@ -78,7 +78,7 @@ Primero necesitaba recuperar el numero de la carpeta images_x en la carpeta dond
 ```mermaid
 flowchart TD
     A[Inicio: DataFrame cargado] --> B[Grupo por columnas 'Path' y 'Track_ID']
-    B --> C{¿Hay más de una fila en el grupo?}
+    B --> C[¿Hay más de una fila en el grupo?]
     C -- Sí --> D[Asignar contador secuencial (0,1,2,...) a cada fila del grupo]
     C -- No --> E[Asignar valor 0 (única fila en el grupo)]
     D & E --> F[Resultado: columna 'New_Sub_ID' con conteo reiniciado por grupo]
