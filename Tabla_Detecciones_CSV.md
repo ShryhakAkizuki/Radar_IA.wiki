@@ -8,6 +8,7 @@ Las librerias que se van a implementar para esta aplicacion son las siguientes:
 - **`csv`**: permite leer/escribir archivos csv facilmente.
 - **`datetime`**: para el manejo y formato de fechas.
 - **`bs4 - BeautifulSoup`**: Permite navergar archivos de tipo .html con facilidad
+- **`collections - defaultdict, OrderedDict`**: Para la manipulación eficiente de datos en forma de diccionarios ordenados.
 
 ### **Función: Extracción de detecciones desde archivo `.html`**
 
@@ -58,18 +59,29 @@ Una vez definida la función encargada de extraer el contenido útil del cuerpo 
 Dentro de esta sección principal, se recorre la carpeta raíz que contiene todos los archivos usando el método `os.walk()`. Este método  permite explorar todos los subdirectorios y archivos de manera recursiva. Dado que la organización de los datos se estructura por año, mes, día y asunto del correo, es posible distinguir fácilmente entre archivos `.html` (el cuerpo del mensaje) e imágenes adjuntas. Por convención, si la ruta contiene exactamente cuatro niveles (`Año/Mes/Día/Asunto`), se asume que se trata del cuerpo del correo. En cambio, si la ruta tiene una estructura más profunda como (`Año/Mes/Día/Asunto/image_#`), se interpreta que corresponde a una imagen adjunta.
 
 #### Procesamiento e indexación de las detecciones
+Para evitar conflictos entre identificadores de detección obtenidos en distintos correos, se utiliza un diccionario triple.  La primera clave corresponde al `Subject` del correo, que agrupa todas las detecciones asociadas a ese asunto. La segunda clave es el `TrackID`, que identifica de manera única un evento dentro del mensaje. Finalmente, la tercera clave es el `SubID`, utilizado para diferenciar múltiples detecciones con el mismo `TrackID` que provienen de correos con el mismo asunto.
+
 Cuando se identifica un archivo `.html` como el cuerpo de un correo, se aplica la función extractora de detecciones que devuelve una lista de diccionarios, cada uno representando un evento detectado. Luego, por cada una de estas detecciones, el programa evalúa si el identificador principal de la detección (`TrackID`) ya existe en la base de datos en memoria. Si no es así, se crea una nueva entrada.
 
-Posteriormente, se revisa si el subidentificador (SubID) de la detección ya ha sido utilizado dentro de ese mismo TrackID. Si se encuentra una coincidencia, se incrementa el SubID hasta encontrar uno disponible, asegurando así la unicidad del par TrackID-SubID. Una vez verificada esta unicidad, se almacena la detección en un diccionario doble que funciona como base de datos temporal.
+Posteriormente, se revisa si el subidentificador (SubID) de la detección ya ha sido utilizado dentro de ese mismo TrackID. Si se encuentra una coincidencia, se incrementa el SubID hasta encontrar uno disponible, asegurando así la unicidad del par TrackID-SubID. Una vez verificada esta unicidad, se almacena la detección en un diccionario triple que funciona como base de datos temporal.
 
 #### Asociación e indexación de imágenes
 En los casos donde el archivo corresponde a una imagen, se extrae el `SubID` de la ruta y el `TrackID` a partir del nombre del archivo. Si este último no puede deducirse correctamente, la imagen se descarta.
 
-Una vez obtenidos ambos identificadores, el script intenta localizar la detección correspondiente en la base de datos. Si se encuentra, y la ruta almacenada en el diccionario coincide con la ruta actual de la imagen, se incrementa el contador de imágenes asociadas a esa detección.
-Si la ruta no coincide (lo cual podría deberse a un reajuste del `SubID` realizado anteriormente para evitar duplicados), se realiza una búsqueda entre todas las detecciones con el mismo `TrackID` hasta encontrar la que coincida con la ruta esperada. Cuando se encuentra, se incrementa su contador de imágenes. De esta forma, se mantiene un registro exacto de cuántas imágenes están asociadas a cada evento.
+Una vez obtenidos ambos identificadores, el script intenta localizar la detección correspondiente en la base de datos. Si la detección existe y la ruta almacenada coincide con la ruta actual de la imagen, se agrega el nombre de imagen a la lista correspondiente dentro del diccionario.
+
+#### Reestructuración y ordenamiento de la base de datos
+Dado que mantener tres claves principales (Subject, TrackID y SubID) puede dificultar el acceso a la base de datos —especialmente cuando una misma detección aparece en diferentes asuntos de correos—, se opta por reestructurar la base de datos.
+
+Para ello, se construye un nuevo diccionario ordenado usando la clase `OrderedDict` de la librería `collections`. Durante esta reestructuración, se itera sobre cada entrada del diccionario triple, y se trasladan las detecciones al nuevo diccionario ordenado, utilizando únicamente `TrackID` y `SubID` como claves. Si se detecta un conflicto en el `SubID`, se incrementa hasta encontrar un valor libre, asegurando así la unicidad de cada entrada.
+
+Una vez completado este proceso, se ordenan los `TrackID` y sus respectivos `SubID` utilizando `sorted()` para facilitar la escritura ascendente de los datos en el archivo `.csv`.
+
 
 #### Generación del archivo `.csv`
-Una vez finalizado el análisis y almacenamiento de todas las detecciones en la base de datos temporal, se prepara el archivo `.csv` que consolidará toda la información. Para ello, primero se determina el encabezado utilizando las claves del primer diccionario de la base. Luego se crea el archivo `.csv`, al cual se le escribe el encabezado, seguido de todas las filas correspondientes a las detecciones almacenadas. El resultado es una tabla con entradas únicas, cada una identificada por un par `TrackID-SubID`
+Con la base de datos temporal completamente reestructurada y ordenada, se procede a generar el archivo `.csv` que consolidará toda la información. Primero, se determina el encabezado utilizando las claves del primer diccionario de detección.
+
+A continuación, se crea el archivo `.csv`, al que se le escribe el encabezado seguido de todas las filas correspondientes. Por cada elemento en la lista `Image_Name`, se genera una fila que conserva el mismo par `TrackID-SubID`, junto con el nombre de la imagen asociada. El resultado es una tabla con entradas únicas, identificadas por la tripleta `TrackID-SubID-Image_Name`.
 
 #### Modificaciones en el archivo CSV
 
