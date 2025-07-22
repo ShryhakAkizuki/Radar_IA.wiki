@@ -68,7 +68,7 @@ Posteriormente, se revisa si el subidentificador (SubID) de la detección ya ha 
 #### Asociación e indexación de imágenes
 En los casos donde el archivo corresponde a una imagen, se extrae el `SubID` de la ruta y el `TrackID` a partir del nombre del archivo. Si este último no puede deducirse correctamente, la imagen se descarta.
 
-Una vez obtenidos ambos identificadores, el script intenta localizar la detección correspondiente en la base de datos. Si la detección existe y la ruta almacenada coincide con la ruta actual de la imagen, se agrega el nombre de imagen a la lista correspondiente dentro del diccionario.
+Una vez obtenidos ambos identificadores, el script intenta localizar la detección correspondiente en la base de datos. Si la detección existe y la ruta almacenada coincide con la ruta actual de la imagen, se agrega el nombre de imagen y su path a la lista correspondiente dentro del diccionario.
 
 #### Reestructuración y ordenamiento de la base de datos
 Dado que mantener tres claves principales (Subject, TrackID y SubID) puede dificultar el acceso a la base de datos —especialmente cuando una misma detección aparece en diferentes asuntos de correos—, se opta por reestructurar la base de datos.
