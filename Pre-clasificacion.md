@@ -31,7 +31,7 @@ flowchart LR
   %% Fase de Segmentación
   subgraph Segmentación de embarcaciones
     E[Segmentación manual]
-    F[Entrenamiento YoloV11<br>- detección]
+    F[Entrenamiento YoloV11<br>detección]
     G[Segmentación asistida]
     H[Revisión de diferencias<br>entre segmentaciones]
 
