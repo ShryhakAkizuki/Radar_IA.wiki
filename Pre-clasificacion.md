@@ -18,9 +18,9 @@ flowchart LR
   %% Fase de Clasificación
   subgraph Clasificación de imágenes
     A[Clasificación manual]
-    B[Entrenamiento YoloV11 - clasificación]
+    B[Entrenamiento YoloV11<br>clasificación]
     C[Clasificación asistida]
-    D[Revisión de diferencias<br>entre clasificación manual y asistida]
+    D[Revisión de diferencias<br>entre clasificación <br>manual y asistida]
     
     A --> B
     A --> C
@@ -31,7 +31,7 @@ flowchart LR
   %% Fase de Segmentación
   subgraph Segmentación de embarcaciones
     E[Segmentación manual]
-    F[Entrenamiento YoloV11 - detección]
+    F[Entrenamiento YoloV11<br>- detección]
     G[Segmentación asistida]
     H[Revisión de diferencias<br>entre segmentaciones]
 

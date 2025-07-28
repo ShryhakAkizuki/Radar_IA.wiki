@@ -42,7 +42,7 @@ Esto permitirá identificar el modelo más adecuado para su implementación en u
 
 ```mermaid
 graph LR;
-    A(Extracción de datos) ---> B(Preclasificación y segmentación asistida);
+    A(Extracción de datos) ---> B(Preclasificación y<br> segmentación asistida);
     B --> C(Extracción de Características);
     C --> D(Entrenamiento y evaluación de modelos);
 ```
