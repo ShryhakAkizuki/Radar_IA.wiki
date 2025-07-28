@@ -28,8 +28,8 @@ flowchart LR
     B --> C[Visualizar imagen]
     C --> D{¿Embarcación?}
     D -- "Sí" --> E[Segmentar embarcación]
-    D -- "No" --> F[lista vacía - Guardar como 0]
-    E --> G[Transformar al formato YOLO]
+    D -- "No" --> F[lista vacía <br> Guardar como 0]
+    E --> G[Transformar al formato <br> YOLO]
     G --> H[Guardar segmentación]
     F --> H
     H --> B
@@ -110,8 +110,8 @@ flowchart LR
     D --  "Sí" --> E[Visualizar imagen <br> y dibujar segmentaciones]
     E --> H{¿Embarcacion?}
     H -- "Sí" --> J[Segmentar embarcación]
-    H -- "No" --> K[lista vacía - Guardar como 0]
-    J --> L[Transformar al formato YOLO]
+    H -- "No" --> K[lista vacía <br> Guardar como 0]
+    J --> L[Transformar al formato <br>YOLO]
     L --> M[Guardar segmentación]
     K --> M
     M --> B
