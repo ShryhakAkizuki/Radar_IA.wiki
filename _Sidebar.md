@@ -4,4 +4,7 @@
   * **Extracción de datos**
     * [Descargar Correos](https://github.com/ShryhakAkizuki/Radar_IA/wiki/Descargar_Correos)
     * [Tabla de Detecciones - CSV](https://github.com/ShryhakAkizuki/Radar_IA/wiki/Tabla_Detecciones_CSV)
-  * [Pre-clasificacion](https://github.com/ShryhakAkizuki/Radar_IA/wiki/Pre-clasificacion)
+  * [**Pre-clasificación**](https://github.com/ShryhakAkizuki/Radar_IA/wiki/Pre-clasificacion)
+    * [Clasificación de Correos](https://github.com/ShryhakAkizuki/Radar_IA/wiki/Pre-clasificacion_Clasificacion)
+    * [Segmentación de Correos](https://github.com/ShryhakAkizuki/Radar_IA/wiki/Pre-clasificacion_Segmentacion)
+  * [**Extracción de características**](https://github.com/ShryhakAkizuki/Radar_IA/wiki/Extraccion-Caracteristicas)

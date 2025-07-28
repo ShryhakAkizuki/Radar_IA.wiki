@@ -1,46 +1,85 @@
-# Identificación de áreas de interés
+# Caracteristicas de interes por cada detección
 
-Se propone el uso del algoritmo YOLO para realizar un análisis rápido de las imágenes, con el fin de identificar de manera eficiente la presencia de embarcaciones de interés y su ubicación dentro de la imagen. Cabe destacar que YOLO no está diseñado para llevar a cabo un análisis detallado ni para realizar una segmentación precisa de los objetos detectados, por lo que su uso se limita a una detección preliminar.
+Durante la etapa de tabulación de la información contenida en los correos electrónicos de detección, se identificaron una serie de características asociadas a cada evento. Entre estas, destacan dos métricas particularmente relevantes para el análisis de el comportamiento de las embarcaciones:
 
-Para el entrenamiento de modelos de detección de objetos utilizando YOLO, cada imagen empleada debe estar acompañada por un archivo de texto (.txt) con el mismo nombre. Este archivo contiene una serie de etiquetas que describen la clase y la localización de cada objeto presente en la imagen.
+Duración de la detección: Tiempo durante el cual la embarcación fue detectada dentro del área monitoreada.
 
-Cada línea del archivo de texto representa un objeto identificado y está compuesta por cinco valores numéricos separados por espacios, los cuales son:
+Velocidad de la embarcación: Velocidad estimada en el momento de la detección.
 
-``` powershell
-<class_id> <x_center> <y_center> <width> <height>
+Si bien estos atributos aportan información valiosa, resultan insuficientes para entrenar un modelo de inteligencia artificial capaz de distinguir entre detecciones reales (embarcaciones) y falsas alarmas (objetos irrelevantes o vacíos). Por esta razón, se plantea la necesidad de extraer características adicionales directamente desde las imágenes adjuntas a cada detección, con el objetivo de construir un conjunto de datos más robusto y representativo.
+
+Para ello, se propone realizar un análisis manual de las imágenes con la asistencia de una herramienta de inteligencia artificial que facilite la identificación de embarcaciones y la extracción de características relevantes. Este proceso permitirá generar un **dataset** que no solo contenga las métricas mencionadas, sino también atributos visuales que puedan ser utilizados para entrenar modelos de aprendizaje automático.
+
+## Proceso de preclasificación
+
+El proceso se divide en dos grandes fases: clasificación y segmentación, cada una con etapas manuales, de entrenamiento y revisión asistida. A continuación, se detalla el flujo general:
+```mermaid
+flowchart LR
+  %% Fase de Clasificación
+  subgraph Clasificación de imágenes
+    A[Clasificación manual]
+    B[Entrenamiento YoloV11 - clasificación]
+    C[Clasificación asistida]
+    D[Revisión de diferencias<br>entre clasificación manual y asistida]
+    
+    A --> B
+    A --> C
+    B --> C
+    C --> D
+  end
+
+  %% Fase de Segmentación
+  subgraph Segmentación de embarcaciones
+    E[Segmentación manual]
+    F[Entrenamiento YoloV11 - detección]
+    G[Segmentación asistida]
+    H[Revisión de diferencias<br>entre segmentaciones]
+
+    D --> E
+    E --> F
+    E --> G
+    F --> G
+    G --> H
+  end
 ```
+### **Clasificación de embarcaciones**: 
 
-Todos los valores relacionados con la posición y el tamaño están normalizados respecto a las dimenciones de la imagen (es decir, son proporciones que se encuentran entre 0 y 1)
+Dado el gran volumen de imágenes, es fundamental filtrar aquellas que efectivamente contienen embarcaciones. Para ello, se realizó inicialmente una clasificación manual del dataset, utilizando dos etiquetas básicas:
 
-### Significado de cada campo:
+- **Embarcación**: Imágenes que contienen una o más embarcaciones.
+- **No embarcación**: Imágenes sin embarcaciones o irrelevantes.
 
-- `class_id`: Número entero que representa la clase del objeto (según el orden en el archivo classes.txt).
+Con este conjunto de imágenes etiquetadas, se entrenó un modelo de clasificación basado en YoloV11 (versión nano, `yolo11n-cls.pt`). Este modelo se utilizó para reclasificar manualmente el dataset, descartando imágenes sin embarcaciones o con baja probabilidad de contenerlas según el modelo. Este proceso permite:
 
-- `x_center`: Coordenada horizontal del centro de la caja delimitadora (bounding box), normalizada.
+- Reducir el volumen de imágenes irrelevantes.
+- Detectar posibles errores en la clasificación manual.
+- Enfocar el análisis en las imágenes más representativas.
 
-- `y_center`: Coordenada vertical del centro de la caja, normalizada.
+Para entrar en mas detalle sobre el proceso de clasificación, se puede consultar la sección de [Clasificación de embarcaciones](Clasificacion.md).
 
-- `width`: Ancho de la caja, normalizado respecto al ancho total de la imagen.
+### **Segmentación de embarcaciones**: 
 
-- `height`: Alto de la caja, normalizado respecto al alto total de la imagen.
+Una vez filtradas las imágenes con embarcaciones, se procede a su segmentación manual utilizando bounding boxes, a través de una interfaz desarrollada en OpenCV. Las imágenes segmentadas manualmente se usan para entrenar un modelo de detección YoloV11 (versión nano,`yolo11n.pt`).
 
-La lista de clases (`class_id`) se define por separado, generalmente en un archivo llamado labels.txt, en el cual cada línea corresponde al nombre de una clase y su posición indica el número de clase (0 para la primera, 1 para la segunda, etc.).
+Con el modelo entrenado, se realiza una revisión asistida sobre todo el conjunto de imágenes, permitiendo:
 
-# Tipos de embarcaciones
+- Identificar imágenes con embarcaciones que no fueron segmentadas inicialmente.
+- Detectar embarcaciones en imágenes clasificadas previamente como “No embarcación”.
+- Corregir errores en la segmentación manual.
+- Eliminar imágenes sin segmentos válidos según el modelo.
 
-- Canoa sin motor
-- Canoa con motor pequeño
-- Bote de carga
-- Bote turístico
-- Lancha rápida
-- Bote militar / oficial
-- Embarcación desconocida
+Este proceso mejora significativamente la calidad del dataset final, al enfocarse en imágenes realmente útiles para el entrenamiento de modelos. Para entrar en mas detalle sobre el proceso de segmentación, se puede consultar la sección de [Segmentación de embarcaciones](Segmentacion.md).
+
+<p align="center">
+  <a href="https://github.com/ShryhakAkizuki/Radar_IA/wiki/Tabla_Detecciones_CSV">
+    <img src="https://img.shields.io/badge/←%20Ir%20a%20Tabla%20de%20detecciones%20--%20CSV-EE5310?style=for-the-badge" />
+  </a>
+  <a href="https://github.com/ShryhakAkizuki/Radar_IA/wiki/Pre-clasificacion_Clasificacion">
+    <img src="https://img.shields.io/badge/Ir%20a%20Clasificación%20→-blue?style=for-the-badge" />
+  </a>
+</p>
 
 
-![RefEmb - EmbDes](./Images/EmbarcacionDesconocida.png)
-![RefEmb - CanMotPeq](./Images/CanoaMotorPequeno.png)
-![RefEmb - BotTur01](./Images/BoteTuristico01.png)
-![RefEmb - BotTur02](./Images/BoteTuristico02.png)
 
 
-Para avanzar en el proceso de entrenamiento de una inteligencia artificial, es necesario contar con un conjunto de imágenes que sirvan como base para dicho entrenamiento. Actualmente, disponemos de un código que, a partir de una clasificación preliminar, permite obtener información a partir de algunas detecciones. Pero no es suficiente, necesitamos un dataset mas grande.
+

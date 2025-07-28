@@ -77,43 +77,10 @@ Para ello, se construye un nuevo diccionario ordenado usando la clase `OrderedDi
 
 Una vez completado este proceso, se ordenan los `TrackID` y sus respectivos `SubID` utilizando `sorted()` para facilitar la escritura ascendente de los datos en el archivo `.csv`.
 
-
 #### Generación del archivo `.csv`
 Con la base de datos temporal completamente reestructurada y ordenada, se procede a generar el archivo `.csv` que consolidará toda la información. Primero, se determina el encabezado utilizando las claves del primer diccionario de detección.
 
 A continuación, se crea el archivo `.csv`, al que se le escribe el encabezado seguido de todas las filas correspondientes. Por cada elemento en la lista `Image_Name`, se genera una fila que conserva el mismo par `TrackID-SubID`, junto con el nombre de la imagen asociada. El resultado es una tabla con entradas únicas, identificadas por la tripleta `TrackID-SubID-Image_Name`.
-
-#### Modificaciones en el archivo CSV
-
-Primero necesitaba recuperar el número de la carpeta images_x en el directorio donde ocurría la detección. Esto se debía a que el contador auxiliar presentaba dificultades en caso de que se quisiera recuperar información del Track_ID, especialmente cuando se trataba de los datos contenidos en las subcarpetas labels_x, cuyo número coincidía con el de la carpeta de imágenes.
-
-Después de recuperar la información de esta columna, para cada uno de los Track_ID se revisaba la carpeta Path que lo contenía. Luego, se verificaba la existencia de una subcarpeta labels_x y, dentro de ella, si existía un archivo de etiqueta (label) asociado al Track_ID correspondiente. En caso de existir, se actualizaba la tabla para indicar que dicho Track_ID cuenta con confirmación visual.
-
-```mermaid
-flowchart TD
-    A[Inicio del script] --> B[Cargar archivo CSV con los registros]
-    B --> C[Crear columna 'labels' con valor inicial 0]
-    C --> D[Iterar sobre cada fila del DataFrame]
-
-    D --> E[Obtener 'Path', 'New_Sub_ID' y 'Track_ID']
-    E --> F[Construir ruta a carpeta labels_New_Sub_ID]
-    F --> G{¿Existe la carpeta labels_x?}
-
-    G -- No --> H[Pasar a la siguiente fila]
-    G -- Sí --> I[Buscar archivos .txt que contengan el Track_ID]
-
-    I --> J{¿Se encontró algún archivo?}
-    J -- No --> H
-    J -- Sí --> K[Actualizar columna 'labels' a 1 en esa fila]
-
-    K --> H
-    H --> L{¿Hay más filas?}
-    L -- Sí --> D
-    L -- No --> M[Guardar nuevo archivo CSV]
-    M --> N[Fin del script]
-```
-
-
 
 
 <p align="center">

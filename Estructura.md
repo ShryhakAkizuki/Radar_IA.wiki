@@ -1,28 +1,50 @@
 # Estructura/Arquitectura
 
-Dado que el objetivo principal de este repositorio es la clasificación de información contenida en correos electrónicos, el primer paso consiste en extraer dicha información para su posterior procesamiento. Para desarrollar una herramienta capaz de clasificar de manera precisa el contenido relevante, es necesario etiquetar y clasificar las imágenes adjuntas a los correos. Sin embargo, debido al gran volumen de datos, esta tarea resulta difícil de realizar manualmente. Por ello, se propone una etapa de preclasificación utilizando herramientas de código abierto que optimicen el proceso.
+El objetivo principal de este repositorio es facilitar la clasificación y análisis de información contenida en correos electrónicos, particularmente imágenes capturadas por radar sobre el río Amazonas, con el fin de identificar la presencia de embarcaciones.
 
+Dado el gran volumen de datos y la limitada capacidad de procesamiento en tiempo real mediante la API de Gmail, se propone una arquitectura dividida en cuatro etapas principales:
 
-Una vez que la información ha sido clasificada correctamente, se analiza cuántas detecciones han sido exitosas y los parámetros asociados a estas detecciones. Es importante destacar que, al basarse únicamente en la información visual adjunta, el análisis considera únicamente las detecciones diurnas que cuentan con imágenes válidas. Las imágenes tomadas de noche suelen tener baja calidad y, en algunos casos, los correos pueden no incluir imágenes adjuntas.
+## 1. Extracción de datos
+La primera etapa consiste en la **extracción automática de información desde los correos electrónicos**. Esta incluye tanto las **imágenes adjuntas** como los **parámetros de detección** contenidos en el cuerpo del correo. Para optimizar el procesamiento, los datos se almacenan localmente en una estructura de carpetas organizada por fecha y remitente.
 
-Con el fin de automatizar el proceso para futuras detecciones, se entrena un modelo de Machine Learning/IA. Este modelo no solo se apoya en la información visual, sino también en los parámetros obtenidos directamente por el radar, permitiendo así una clasificación más robusta y menos dependiente de la calidad de las imágenes.
+Además, se genera un **archivo CSV** que consolida la información de cada correo, incluyendo las rutas de las imágenes adjuntas y los parámetros asociados a las detecciones. Este archivo servirá como base para las etapas posteriores de clasificación y segmentación.
 
-A continuación, se presenta un esquema que resume la estructura propuesta:
+## 2. Preclasificación y segmentación asistida
 
+En esta etapa se busca **identificar la presencia o ausencia de embarcaciones** en las imágenes. Dado que no existen modelos preentrenados adaptados al contexto fluvial del Amazonas, se realiza inicialmente una **clasificación manual** de las imágenes en dos categorías: "Embarcación" y "No embarcación".
 
-<!-- 
+Con base en esta clasificación inicial, se entrena un modelo de IA que permite realizar la **clasificación asistida** del resto del dataset. Posteriormente, se auditan los cambios para corregir errores y consolidar un conjunto confiable de imágenes etiquetadas.
 
-En caso de que funcione realmente todo, se podria plantear un nuevo esquema, tipo:
+De manera paralela, se implementa un proceso de **segmentación manual** donde el usuario puede dibujar rectángulos sobre las embarcaciones detectadas. Estos datos se transforman al formato requerido por modelos de detección como YOLO. Nuevamente, se entrena un modelo para realizar la **segmentación asistida**, que ayuda a:
 
-<Datos de un rango de fechas> --- IA ---- Detecciones importantes por ID de correo, Cantidad de correos analizados, porcentaje de correos con detecciones validas
+- Detectar posibles embarcaciones omitidas.
+- Corregir falsos positivos.
+- Refinar la calidad general del dataset.
 
--->
+El resultado de esta etapa es una base de datos robusta con las rutas de las imágenes, su clasificación binaria y las coordenadas de segmentación de posibles embarcaciones.
+
+## 3. Extracción de características
+
+Con el dataset curado, se procede a la extracción de características adicionales a partir de las imágenes. Esta etapa no se basa en los metadatos de los correos, sino en el contenido visual, e incluye métricas como:
+
+ <h1>Por definir.</h1>
+
+## 4. Entrenamiento y evaluación de modelos
+
+Finalmente, se entrena una serie de **modelos de inteligencia artificial** utilizando la información extraída en las etapas anteriores. Estos modelos se evalúan según su:
+
+- Precisión y recall en la detección de embarcaciones.
+- Rendimiento computacional.
+
+Esto permitirá identificar el modelo más adecuado para su implementación en un entorno de producción, optimizando así la clasificación y análisis de las imágenes capturadas por radar.
+
+## Esquema general
 
 ```mermaid
 graph LR;
-    A(Extracción de datos) ---> B(Pre-Clasificación);
-    B --> C(Análisis de datos);
-    C --> D(Modelo Discriminatorio de IA);
+    A(Extracción de datos) ---> B(Preclasificación y segmentación asistida);
+    B --> C(Extracción de Características);
+    C --> D(Entrenamiento y evaluación de modelos);
 ```
 
 

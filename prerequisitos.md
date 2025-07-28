@@ -28,7 +28,10 @@ A continuación, se listan las librerías requeridas para el proyecto (se deben 
   - `google-auth-oauthlib==1.2.2`  
 - **Analisis de Archivos HTML**
   - `beautifulsoup4==4.13.4`
-
+- **Procesamiento de Imagenes**
+  - `opencv-python==4.12.0.88`
+- **Modelo de IA**
+  - `ultralytics==8.3.169`
 
 Para facilitar su instalación, se ha incluido un archivo llamado `requerimientos.txt`, el cual contiene todas las dependencias necesarias. Puedes instalar todas las librerías ejecutando el siguiente comando:
 
