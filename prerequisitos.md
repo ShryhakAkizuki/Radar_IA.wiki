@@ -25,19 +25,34 @@ A continuación, se listan las librerías requeridas para el proyecto (se deben 
 - **GMAIL API**
   - `google-api-python-client==2.167.0`  
   - `google-auth-httplib2==0.2.0`  
-  - `google-auth-oauthlib==1.2.2`  
+  - `google-auth-oauthlib==1.2.2`
+- **Análisis y manipulación de datos**
+  - `numpy~=2.2.0`
+  - `matplotlib~=3.10.0`
+  - `pandas~=2.3.0`
+  - `geopandas~=1.1.0`
+  - `contextily~=1.6.0`  
 - **Analisis de Archivos HTML**
   - `beautifulsoup4==4.13.4`
 - **Procesamiento de Imagenes**
   - `opencv-python==4.12.0.88`
 - **Modelo de IA**
   - `ultralytics==8.3.169`
+- **(Opcional) notebooks de Jupyter**
+  - `jupyterlab==4.4.9`
 
 Para facilitar su instalación, se ha incluido un archivo llamado `requerimientos.txt`, el cual contiene todas las dependencias necesarias. Puedes instalar todas las librerías ejecutando el siguiente comando:
 
 ```bash
 pip install -r requerimientos.txt
 ```
+
+## (Opcional) Aceleración con GPU Nvidia
+
+Para aquellos que deseen acelerar el entrenamiento de modelos utilizando una GPU Nvidia, se recomienda instalar las siguientes herramientas:
+
+- **CUDA Toolkit**: [Descargar](https://developer.nvidia.com/cuda-downloads)
+- **PyTorch con soporte CUDA**: Asegúrate de seguir las instrucciones en la [página oficial de PyTorch](https://pytorch.org/get-started/locally/) para instalar la versión correcta con soporte para CUDA.
 
 ---
 

@@ -16,8 +16,16 @@ Este repositorio tiene como objetivo desarrollar un sistema de clasificación de
 - `google-auth-httplib2==0.2.0`  
 - `google-auth-oauthlib==1.2.2`  
 - `beautifulsoup4==4.13.4`
+- `numpy~=2.2.0`
+- `matplotlib~=3.10.0`
+- `pandas~=2.3.0`
+- `geopandas~=1.1.0`
+- `contextily~=1.6.0`
 - `opencv-python==4.12.0.88`
-- `ultralytics==8.3.169`
+- `ultralytics==8.3.169`  
+- (Opcional) `CUDA Toolkit == 12.9.1` (Para acelerar el entrenamiento de modelos con GPU Nvidia)
+- (Opcional) `pytorch==2.8 con soporte CUDA` (Para acelerar el entrenamiento de modelos con GPU Nvidia)
+- (Opcional) `jupyterlab==4.4.9` (Para ejecutar notebooks de Jupyter)
 
 ## Tabla de contenido
 
