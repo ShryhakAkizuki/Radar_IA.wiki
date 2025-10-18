@@ -3,16 +3,16 @@
 Los datos que requerimos se encuentran alojados dentro de múltiples correos en una cuenta de Gmail, ya que nuestro sistema de monitoreo remoto envía la información a través del protocolo SMTP. Por lo tanto, es fundamental extraer estos datos del correo.
 
 
-Originalmente se propuso el uso del protocolo IMAP para conectarse al correo. Sin embargo, Google ha anunciado que, a partir de marzo de 2025, las cuentas de Google Workspace ya no admitirán aplicaciones menos seguras:  
+Originalmente, se propuso el uso del protocolo IMAP para conectarse al correo. Sin embargo, Google ha anunciado que, a partir de marzo de 2025, las cuentas de Google Workspace ya no admitirán aplicaciones menos seguras:  
 [https://support.google.com/a/answer/12103?hl=es](https://support.google.com/a/answer/12103?hl=es). Esto implica la necesidad de generar claves de autenticación que, en este caso específico, no es posible configurar por restricciones organizativas. Por ello, se buscó una alternativa para extraer los correos de la cuenta de Gmail.
 
-## Solución Propuesta: Google Cloud + Gmail API
+## Solución propuesta: Google Cloud + Gmail API
 
 La solución consiste en utilizar [Google Cloud](https://console.cloud.google.com/welcome/new). Para ello, se configuró un nuevo proyecto usando la cuenta desde la cual se extraerán los correos. Este proyecto utiliza la [Gmail API](https://developers.google.com/workspace/gmail/api/reference/rest?hl=es-419).
 
 
 Una vez habilitada la Gmail API, se deben crear credenciales de autenticación, específicamente del tipo **OAuth 2.0**. Esto se hace desde la sección "Credenciales" dentro del panel de "APIs y servicios habilitados".  
-El tipo de cliente OAuth debe ser una **Aplicación de escritorio**, lo que generará un archivo `auth.json` que se utilizará para autenticarse.
+El tipo de cliente OAuth debe ser una **aplicación de escritorio**, lo que generará un archivo `auth.json` que se utilizará para autenticarse.
 
 ## ¿Dónde descargar el archivo `auth.json`?
 
@@ -34,13 +34,13 @@ Allí debes:
 
 Guarda este archivo en la misma carpeta donde tienes almacenado el repositorio, y renómbralo como `AuthCredentials.json` si deseas mantener coherencia con el código.
 
-![Descargar archivo autentificacion](./Images/OrdenArchivos.png)
+![Descargar archivo autenticación](./Images/OrdenArchivos.png)
 
 
 
 ## Implementación en Python
 
-Las librerias que se van a implementar para esta aplicacion son las siguientes
+Las librerías que se van a implementar para esta aplicación son las siguientes
 
 - **`os`**: permite guardar y acceder a información en rutas del sistema.
 - **`datetime`**: para el manejo y formato de fechas.
@@ -51,7 +51,7 @@ Las librerias que se van a implementar para esta aplicacion son las siguientes
 ### **Función de autenticación**
 Una vez se han cargado las librerías necesarias para la ejecución del código, se definen las funciones, siendo la primera de ellas la función de autenticación y acceso al servicio de correo de Gmail mediante la **GMAIL API**.
 
-La función inicia verificando si existe un archivo `token.pickle` que contenga las credenciales de autenticación. Si el archivo no existe o las credenciales no son válidas, se procede a iniciar el proceso de autenticación mediante un navegador web. Una vez autenticado correctamente, se genera y guarda el archivo `token.pickle` para reutilizarlo en futuras ejecuciones, evitando así repetir el proceso de autenticación. 
+La función inicia verificando si existe un archivo `token.pickle` que contenga las credenciales de autenticación. Si el archivo no existe o las credenciales no son válidas, se inicia el proceso de autenticación mediante un navegador web. Una vez autenticado correctamente, se genera y guarda el archivo `token.pickle` para reutilizarlo en futuras ejecuciones, evitando así repetir el proceso de autenticación. 
 
 Con las credenciales válidas, se construye un objeto de servicio para Gmail, el cual permite interactuar con la API de correos electrónicos. Este servicio es retornado por la función. A continuación, se muestra el esquema que representa esta función:
 
@@ -66,7 +66,7 @@ flowchart LR
     D -- Guarda credenciales --> B
 ```
 
-### **Función para Obtener la Lista de IDs de Correos - Filtrado de Búsqueda**
+### **Función para obtener la lista de IDs de Correos - Filtrado de Búsqueda**
 
 Antes de obtener el contenido de los correos, es necesario localizarlos mediante una búsqueda. Esta función tiene como objetivo recuperar una lista de identificadores (IDs) de correos que cumplan con un criterio específico, en este caso, aquellos enviados en una fecha determinada.
 
@@ -197,7 +197,7 @@ if subpart['mimeType'] == 'text/html':
 ```
 
 #### Adjuntos/Imagenes del correo - (image/jpeg)
-Cuando una parte del mensaje es de tipo `'image/jpeg'`, se trata de un archivo adjunto. Su nombre se extrae a traves del valor almacenado en la llave `['filename']` de la parte. Para obtener el archivo adjunto, primero se ha de obtener el identificador de archivo adjunto (`attachmentId`) a través de la clave `['body']['attachmentId']`. Luego para descargar el contenido adjunto (la imagen), se realiza otra llamada a la API de Gmail especificando el ID del archivo adjunto en el mensaje como se observa en el siguiente codigo:
+Cuando una parte del mensaje es de tipo `'image/jpeg'`, se trata de un archivo adjunto. Su nombre se extrae a traves del valor almacenado en la llave `['filename']` de la parte. Para obtener el archivo adjunto, primero se ha de obtener el identificador de archivo adjunto (`attachmentId`) a través de la clave `['body']['attachmentId']`. Luego para descargar el contenido adjunto (la imagen), se realiza otra llamada a la API de Gmail especificando el ID del archivo adjunto en el mensaje, como se observa en el siguiente código:
 
 ``` python
 attachment = mail.users().messages().attachments().get(
@@ -208,13 +208,13 @@ attachment = mail.users().messages().attachments().get(
 ```
 El resultado contiene el archivo codificado en base64. El cual se decodifica de forma similar al cuerpo HTML y se almacena en una lista.
 
- Con esto los archivos adjuntos se retornan en dos listas, una con los nombres de los archivos y otra con el contenido de los mismos.
+Con esto, los archivos adjuntos se retornan en dos listas, una con los nombres de los archivos y otra con el contenido de los mismos.
 
 ### **Función para guardar el contenido de los correos**
 
 Consultar constantemente la API de Gmail puede ser lento en términos de tiempo. Para optimizar este proceso, se implementó una función que guarda localmente el contenido de los correos que deben procesarse.
 
- La función toma los datos extraídos de cada correo (asunto, cuerpo, adjuntos y fecha) y los guarda en una estructura de carpetas organizada por fecha (año/mes/día) y por asunto del correo. Dentro de cada carpeta correspondiente al asunto, se guarda el cuerpo del correo en formato HTML bajo el nombre `body.html`, y los adjuntos de tipo imagen se guardan en una subcarpeta llamada `images`.
+La función toma los datos extraídos de cada correo (asunto, cuerpo, adjuntos y fecha) y los guarda en una estructura de carpetas organizada por fecha (año/mes/día) y por asunto del correo. Dentro de cada carpeta correspondiente al asunto, se guarda el cuerpo del correo en formato HTML bajo el nombre `body.html`, y los adjuntos de tipo imagen se guardan en una subcarpeta llamada `images`.
 
 Sin embargo, dado que el sistema SMTP utilizado puede enviar múltiples correos relacionados con un mismo evento o detección (lo que genera mensajes con el mismo asunto), se implementó un sistema de numeración incremental para evitar la sobreescritura de archivos. Así, cada correo adicional con el mismo asunto se guarda como `body_#.html` (donde # es el número incremental) y sus imágenes se almacenan en subcarpetas llamadas `images_#`. Esto garantiza que cada correo, aunque tenga el mismo asunto, mantenga sus propios archivos separados.
 
@@ -273,7 +273,7 @@ La estructura final en el sistema de archivos luce así:
 
 ### **Estructura principal del codigo**
 
-Una vez definidas las funciones necesarias para la autenticación, extracción y guardado de correos, se implementa la estructura principal del código bajo el bloque if \_\_name\_\_ == "\_\_main\_\_", que permite ejecutar el script directamente desde la terminal, adicionalmente se realizo un pequeño filtro antes de guardar el correo donde se analiza si el cuerpo contine informacion y si el Asunto del correo corresponde al asunto esperado para filtrar otro tipo de correos. El diagrama que ilustra esta estructura es el siguiente:
+Una vez definidas las funciones necesarias para la autenticación, extracción y guardado de correos, se implementa la estructura principal del código bajo el bloque if \_\_name\_\_ == "\_\_main\_\_", que permite ejecutar el script directamente desde la terminal, adicionalmente se realizó un pequeño filtro antes de guardar el correo donde se analiza si el cuerpo contiene información y si el Asunto del correo corresponde al asunto esperado para filtrar otro tipo de correos. El diagrama que ilustra esta estructura es el siguiente:
 
 ![Estructura - Extraer correos](./Images/Extraer_Correos.png)
 

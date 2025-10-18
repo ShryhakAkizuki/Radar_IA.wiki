@@ -1,6 +1,6 @@
-# Caracteristicas de interes por cada detección
+# Características de interés por cada detección
 
-Durante la etapa de tabulación de la información contenida en los correos electrónicos de detección, se identificaron una serie de características asociadas a cada evento. Entre estas, destacan dos métricas particularmente relevantes para el análisis de el comportamiento de las embarcaciones:
+Durante la etapa de tabulación de la información contenida en los correos electrónicos de detección, se identificó una serie de características asociadas a cada evento. Entre estas, destacan dos métricas particularmente relevantes para el análisis del comportamiento de las embarcaciones:
 
 Duración de la detección: Tiempo durante el cual la embarcación fue detectada dentro del área monitoreada.
 
@@ -55,7 +55,7 @@ Con este conjunto de imágenes etiquetadas, se entrenó un modelo de clasificaci
 - Detectar posibles errores en la clasificación manual.
 - Enfocar el análisis en las imágenes más representativas.
 
-Para entrar en mas detalle sobre el proceso de clasificación, se puede consultar la sección de [Clasificación de embarcaciones](https://github.com/ShryhakAkizuki/Radar_IA/wiki/Pre-clasificacion_Clasificacion).
+Para entrar en más detalle sobre el proceso de clasificación, se puede consultar la sección de [Clasificación de embarcaciones](https://github.com/ShryhakAkizuki/Radar_IA/wiki/Pre-clasificacion_Clasificacion).
 
 ### **Segmentación de embarcaciones**: 
 
@@ -68,7 +68,7 @@ Con el modelo entrenado, se realiza una revisión asistida sobre todo el conjunt
 - Corregir errores en la segmentación manual.
 - Eliminar imágenes sin segmentos válidos según el modelo.
 
-Este proceso mejora significativamente la calidad del dataset final, al enfocarse en imágenes realmente útiles para el entrenamiento de modelos. Para entrar en mas detalle sobre el proceso de segmentación, se puede consultar la sección de [Segmentación de embarcaciones](https://github.com/ShryhakAkizuki/Radar_IA/wiki/Pre-clasificacion_Segmentacion).
+Este proceso mejora significativamente la calidad del dataset final, al enfocarse en imágenes realmente útiles para el entrenamiento de modelos. Para entrar en más detalle sobre el proceso de segmentación, se puede consultar la sección de [Segmentación de embarcaciones](https://github.com/ShryhakAkizuki/Radar_IA/wiki/Pre-clasificacion_Segmentacion).
 
 <p align="center">
   <a href="https://github.com/ShryhakAkizuki/Radar_IA/wiki/Tabla_Detecciones_CSV">

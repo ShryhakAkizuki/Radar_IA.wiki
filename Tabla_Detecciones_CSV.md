@@ -2,17 +2,17 @@
 Una vez descargados los correos electrónicos desde el servicio en la nube filtrando aquellos que correspondan a detecciones (es decir, que tengan un asunto con el texto `"Track ID"` y un cuerpo en formato `.html`), no es eficiente analizar cada archivo individualmente. Por esta razón, se propone extraer automáticamente los parámetros clave de cada detección y almacenarlos en una tabla `(.csv)`. Esto permite condensar la información y facilitar un análisis posterior.
 
 ## Implementación en Python
-Las librerias que se van a implementar para esta aplicacion son las siguientes:
+Las librerías que se van a implementar para esta aplicación son las siguientes:
 
 - **`os`**: permite guardar y acceder a información en rutas del sistema.
-- **`csv`**: permite leer/escribir archivos csv facilmente.
+- **`csv`**: permite leer/escribir archivos csv fácilmente.
 - **`datetime`**: para el manejo y formato de fechas.
-- **`bs4 - BeautifulSoup`**: Permite navergar archivos de tipo .html con facilidad
+- **`bs4 - BeautifulSoup`**: Permite navegar archivos de tipo .html con facilidad
 - **`collections - defaultdict, OrderedDict`**: Para la manipulación eficiente de datos en forma de diccionarios ordenados.
 
 ### **Función: Extracción de detecciones desde archivo `.html`**
 
-Esta función tiene como objetivo leer cada archivo `.html`, identificar cada detección incluida en él y extraer sus parámetros clave, organizando todo en forma de diccionarios que luego podrán guardarse en una tabla para su análisis. La función recibe tres elementos clave: la ruta donde se encuentra el archivo, el nombre del archivo .html, y una lista que contiene los componentes del path (año, mes y día) como se observo en la estructura planteada anteriormente, lo cual permite reconstruir la fecha en que se envió el correo original.
+Esta función tiene como objetivo leer cada archivo `.html`, identificar cada detección incluida en él y extraer sus parámetros clave, organizando todo en forma de diccionarios que luego podrán guardarse en una tabla para su análisis. La función recibe tres elementos clave: la ruta donde se encuentra el archivo, el nombre del archivo .html, y una lista que contiene los componentes del path (año, mes y día) como se observó en la estructura planteada anteriormente, lo cual permite reconstruir la fecha en que se envió el correo original.
 
 Una vez dentro de la función, se abre el archivo HTML y se interpreta usando la librería BeautifulSoup, que facilita la navegación por las etiquetas. Lo primero que se busca es el tiempo registrado por el radar al momento de detectar el objeto. Esta información suele estar entre las cadenas `"System Time:"` y `"NIO"`, y representa una fecha y hora con el formato típico de los correos, por ejemplo: `Thu, 11 Apr 2024 04:32PM UTC`. Sin embargo, como la zona horaria puede aparecer escrita de distintas formas, se normaliza y se convierte en un objeto `datetime` estandarizado, dejando fuera la parte del UTC.
 
@@ -78,9 +78,9 @@ Para ello, se construye un nuevo diccionario ordenado usando la clase `OrderedDi
 Una vez completado este proceso, se ordenan los `TrackID` y sus respectivos `SubID` utilizando `sorted()` para facilitar la escritura ascendente de los datos en el archivo `.csv`.
 
 #### Generación del archivo `.csv`
-Con la base de datos temporal completamente reestructurada y ordenada, se procede a generar el archivo `.csv` que consolidará toda la información. Primero, se determina el encabezado utilizando las claves del primer diccionario de detección.
+Con la base de datos temporal completamente reestructurada y ordenada, se genera el archivo `.csv` que consolidará toda la información. Primero, se determina el encabezado utilizando las claves del primer diccionario de detección.
 
-A continuación, se crea el archivo `.csv`, al que se le escribe el encabezado seguido de todas las filas correspondientes. Por cada elemento en la lista `Image_Name`, se genera una fila que conserva el mismo par `TrackID-SubID`, junto con el nombre de la imagen asociada. El resultado es una tabla con entradas únicas, identificadas por la tripleta `TrackID-SubID-Image_Name`.
+A continuación, se crea el archivo `.csv`, al que se le escribe el encabezado, seguido de todas las filas correspondientes. Por cada elemento en la lista `Image_Name`, se genera una fila que conserva el mismo par `TrackID-SubID`, junto con el nombre de la imagen asociada. El resultado es una tabla con entradas únicas, identificadas por la tripleta `TrackID-SubID-Image_Name`.
 
 
 <p align="center">
