@@ -8,6 +8,6 @@
     * [Clasificación de Correos](https://github.com/ShryhakAkizuki/Radar_IA/wiki/Pre-clasificacion_Clasificacion)
     * [Segmentación de Correos](https://github.com/ShryhakAkizuki/Radar_IA/wiki/Pre-clasificacion_Segmentacion)
   * [**Extracción de características**](https://github.com/ShryhakAkizuki/Radar_IA/wiki/Extraccion-Caracteristicas)
-  * [**Entrenamiento y evaluación de modelos**](https://github.com/ShryhakAkizuki/Radar_IA/wiki/Entrenamiento_Validacion)
+  * [**Entrenamiento y evaluación de modelos**](https://github.com/ShryhakAkizuki/Radar_IA/wiki/Entrenamiento_Evaluacion)
     * [Modelo YoloV11 - Clasificación](https://github.com/ShryhakAkizuki/Radar_IA/wiki/Entrenamiento_YOLOV11_Clasificacion)
     * [Modelo YoloV11 - Detección](https://github.com/ShryhakAkizuki/Radar_IA/wiki/Entrenamiento_YOLOV11_Deteccion)
