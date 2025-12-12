@@ -147,27 +147,35 @@ Los resultados consolidados se presentan en las siguientes tablas:
       
 ## Tiempo de ejecucion de los modelos clasificadores:
 
-<iframe src="./Images/Ejecucion_Clasificacion_Dispositivo.pdf" width="100%" height="600px">
-</iframe>
+* **RTX 4090:** 
+  ![Clasificadores_RTX4090](./images/Tiempos_Clasificacion/Clasificacion-RTX4090.png)
+* **RTX A4000:** 
+  ![Clasificadores_RTXA4000](./images/Tiempos_Clasificacion/Clasificacion-RTXA4000.png)
+* **Raspberry Pi 4:** 
+  ![Clasificadores_RTX4090](./images/Tiempos_Clasificacion/Clasificacion-RaspberryPi4.png)
+* **Raspberry Pi 5:** 
+  ![Clasificadores_RTX4090](./images/Tiempos_Clasificacion/Clasificacion-RaspberryPi5.png)
+* **Ryzen 7 9800X3D:** 
+  ![Clasificadores_RTX4090](./images/Tiempos_Clasificacion/Clasificacion-R79800X3D.png)
+* **Intel i7-1186G7:** 
+  ![Clasificadores_RTX4090](./images/Tiempos_Clasificacion/Clasificacion-i71186G7.png)
+* **Intel i9-11900k:** 
+  ![Clasificadores_RTX4090](./images/Tiempos_Clasificacion/Clasificacion-i911900k.png)
 
 ## Tiempo de ejecucion de los modelos detectores:
 
-
-<iframe src="./Images/Ejecucion_Deteccion_Dispositivo.pdf" width="100%" height="600px">
-</iframe>
-
-
-
-
-
-
-
-
-
-
-
-
-
+* **RTX 4090:** 
+  ![Detectores_RTX4090](./images/Tiempos_Deteccion/Deteccion-RTX4090.png)
+* **RTX A4000:** 
+  ![Detectores_RTXA4000](./images/Tiempos_Deteccion/Deteccion-RTXA4000.png)
+* **Raspberry Pi 5:** 
+  ![Detectores_RTX4090](./images/Tiempos_Deteccion/Deteccion-RaspberryPi5.png)
+* **Ryzen 7 9800X3D:** 
+  ![Detectores_RTX4090](./images/Tiempos_Deteccion/Deteccion-R79800X3D.png)
+* **Intel i7-1186G7:** 
+  ![Detectores_RTX4090](./images/Tiempos_Deteccion/Deteccion-i71185G7.png)
+* **Intel i9-11900k:** 
+  ![Detectores_RTX4090](./images/Tiempos_Deteccion/Deteccion-i911900k.png)
 
 <p align="center">
   <a href="https://github.com/ShryhakAkizuki/Radar_IA/wiki/Extraccion-Caracteristicas">
