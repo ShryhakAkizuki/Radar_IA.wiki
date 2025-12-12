@@ -148,34 +148,34 @@ Los resultados consolidados se presentan en las siguientes tablas:
 ## Tiempo de ejecucion de los modelos clasificadores:
 
 * **RTX 4090:** 
-  ![Clasificadores_RTX4090](./images/Tiempos_Clasificacion/Clasificacion-RTX4090.png)
+  ![Clasificadores_RTX4090](./Images/Tiempos_Clasificacion/Clasificacion-RTX4090.png)
 * **RTX A4000:** 
-  ![Clasificadores_RTXA4000](./images/Tiempos_Clasificacion/Clasificacion-RTXA4000.png)
+  ![Clasificadores_RTXA4000](./Images/Tiempos_Clasificacion/Clasificacion-RTXA4000.png)
 * **Raspberry Pi 4:** 
-  ![Clasificadores_RTX4090](./images/Tiempos_Clasificacion/Clasificacion-RaspberryPi4.png)
+  ![Clasificadores_RaspberryPi4](./Images/Tiempos_Clasificacion/Clasificacion-RaspberryPi4.png)
 * **Raspberry Pi 5:** 
-  ![Clasificadores_RTX4090](./images/Tiempos_Clasificacion/Clasificacion-RaspberryPi5.png)
+  ![Clasificadores_RaspberryPi5](./Images/Tiempos_Clasificacion/Clasificacion-RaspberryPi5.png)
 * **Ryzen 7 9800X3D:** 
-  ![Clasificadores_RTX4090](./images/Tiempos_Clasificacion/Clasificacion-R79800X3D.png)
+  ![Clasificadores_R7900X3D](./Images/Tiempos_Clasificacion/Clasificacion-R79800X3D.png)
 * **Intel i7-1186G7:** 
-  ![Clasificadores_RTX4090](./images/Tiempos_Clasificacion/Clasificacion-i71186G7.png)
+  ![Clasificadores_i7-1186G7](./Images/Tiempos_Clasificacion/Clasificacion-i71186G7.png)
 * **Intel i9-11900k:** 
-  ![Clasificadores_RTX4090](./images/Tiempos_Clasificacion/Clasificacion-i911900k.png)
+  ![Clasificadores_i9-11900k](./Images/Tiempos_Clasificacion/Clasificacion-i911900k.png)
 
 ## Tiempo de ejecucion de los modelos detectores:
 
 * **RTX 4090:** 
-  ![Detectores_RTX4090](./images/Tiempos_Deteccion/Deteccion-RTX4090.png)
+  ![Detectores_RTX4090](./Images/Tiempos_Deteccion/Deteccion-RTX4090.png)
 * **RTX A4000:** 
-  ![Detectores_RTXA4000](./images/Tiempos_Deteccion/Deteccion-RTXA4000.png)
+  ![Detectores_RTXA4000](./Images/Tiempos_Deteccion/Deteccion-RTXA4000.png)
 * **Raspberry Pi 5:** 
-  ![Detectores_RTX4090](./images/Tiempos_Deteccion/Deteccion-RaspberryPi5.png)
+  ![Detectores_RaspberryPi5](./Images/Tiempos_Deteccion/Deteccion-RaspberryPi5.png)
 * **Ryzen 7 9800X3D:** 
-  ![Detectores_RTX4090](./images/Tiempos_Deteccion/Deteccion-R79800X3D.png)
+  ![Detectores_R7900X3D](./Images/Tiempos_Deteccion/Deteccion-R79800X3D.png)
 * **Intel i7-1186G7:** 
-  ![Detectores_RTX4090](./images/Tiempos_Deteccion/Deteccion-i71185G7.png)
+  ![Detectores_1186G7](./Images/Tiempos_Deteccion/Deteccion-i71185G7.png)
 * **Intel i9-11900k:** 
-  ![Detectores_RTX4090](./images/Tiempos_Deteccion/Deteccion-i911900k.png)
+  ![Detectores_i9-11900k](./Images/Tiempos_Deteccion/Deteccion-i911900k.png)
 
 <p align="center">
   <a href="https://github.com/ShryhakAkizuki/Radar_IA/wiki/Extraccion-Caracteristicas">
